@@ -1,0 +1,1126 @@
+{
+  "ast_audit": "ZERO_FLOAT_AST_CLEAN",
+  "master_sha256": "d3dce22b8b4e55a8637f995627bc9a9c06ee933d9b5fa81d3b6306e3238ba488",
+  "paper_id": "ARR-2026-1YEPNQ1A288J6A8S",
+  "suite1_Cn_unweighted_closure": {
+    "C2": {
+      "cartan_L": {
+        "active_dim": 2,
+        "cartan_dim": 14,
+        "exact_match": true
+      },
+      "cartan_S": {
+        "active_dim": 4,
+        "cartan_dim": 14,
+        "exact_match": true
+      },
+      "exact_kappa": "-1/12",
+      "k1x1": "3/4",
+      "long_inertia": [
+        1,
+        1,
+        0
+      ],
+      "n": 2,
+      "roots": 8,
+      "short_gt_long": [
+        4,
+        0,
+        0
+      ]
+    },
+    "C3": {
+      "cartan_L": {
+        "active_dim": 4,
+        "cartan_dim": 34,
+        "exact_match": true
+      },
+      "cartan_S": {
+        "active_dim": 8,
+        "cartan_dim": 34,
+        "exact_match": true
+      },
+      "exact_block_match": true,
+      "exact_kappa": "-1/6",
+      "k1x1": "7/4",
+      "long_inertia": [
+        3,
+        1,
+        0
+      ],
+      "n": 3,
+      "roots": 18,
+      "short_strict_pd": [
+        8,
+        0,
+        0
+      ]
+    },
+    "C4": {
+      "exact_block_match": true,
+      "exact_kappa": "-1/5",
+      "k1x1": "11/4",
+      "long_inertia": [
+        5,
+        1,
+        0
+      ],
+      "n": 4,
+      "roots": 32,
+      "short_strict_pd": [
+        12,
+        0,
+        0
+      ]
+    },
+    "C5": {
+      "exact_block_match": true,
+      "exact_kappa": "-13/60",
+      "k1x1": "15/4",
+      "long_inertia": [
+        7,
+        1,
+        0
+      ],
+      "n": 5,
+      "roots": 50,
+      "short_strict_pd": [
+        16,
+        0,
+        0
+      ]
+    },
+    "C6": {
+      "exact_block_match": true,
+      "exact_kappa": "-19/84",
+      "k1x1": "19/4",
+      "long_inertia": [
+        9,
+        1,
+        0
+      ],
+      "n": 6,
+      "roots": 72,
+      "short_strict_pd": [
+        20,
+        0,
+        0
+      ]
+    },
+    "C7": {
+      "exact_block_match": true,
+      "exact_kappa": "-13/56",
+      "k1x1": "23/4",
+      "long_inertia": [
+        11,
+        1,
+        0
+      ],
+      "n": 7,
+      "roots": 98,
+      "short_strict_pd": [
+        24,
+        0,
+        0
+      ]
+    }
+  },
+  "suite2_Bn_unweighted_closure": {
+    "B3": {
+      "all_blocks_exact_match": true,
+      "bound": "1/2",
+      "cartan_L": {
+        "active_dim": 6,
+        "cartan_dim": 34,
+        "exact_match": true
+      },
+      "cartan_S": {
+        "active_dim": 8,
+        "cartan_dim": 34,
+        "exact_match": true
+      },
+      "k1x1": "13/4",
+      "long_inertia_at_bound": [
+        5,
+        0,
+        1
+      ],
+      "n": 3,
+      "roots": 18,
+      "short_strict_gt_bound": [
+        8,
+        0,
+        0
+      ]
+    },
+    "B4": {
+      "all_blocks_exact_match": true,
+      "bound": "1",
+      "k1x1": "23/4",
+      "long_inertia_at_bound": [
+        9,
+        0,
+        1
+      ],
+      "n": 4,
+      "roots": 32,
+      "short_strict_gt_bound": [
+        12,
+        0,
+        0
+      ]
+    },
+    "B5": {
+      "all_blocks_exact_match": true,
+      "bound": "3/2",
+      "k1x1": "33/4",
+      "long_inertia_at_bound": [
+        13,
+        0,
+        1
+      ],
+      "n": 5,
+      "roots": 50,
+      "short_strict_gt_bound": [
+        16,
+        0,
+        0
+      ]
+    },
+    "B6": {
+      "all_blocks_exact_match": true,
+      "bound": "2",
+      "k1x1": "43/4",
+      "long_inertia_at_bound": [
+        17,
+        0,
+        1
+      ],
+      "n": 6,
+      "roots": 72,
+      "short_strict_gt_bound": [
+        20,
+        0,
+        0
+      ]
+    },
+    "B7": {
+      "all_blocks_exact_match": true,
+      "bound": "5/2",
+      "k1x1": "53/4",
+      "long_inertia_at_bound": [
+        21,
+        0,
+        1
+      ],
+      "n": 7,
+      "roots": 98,
+      "short_strict_gt_bound": [
+        24,
+        0,
+        0
+      ]
+    }
+  },
+  "suite3_Cn_weighted_unified": {
+    "C2": {
+      "length4_equals_chevalley": true,
+      "params": {
+        "1": {
+          "exact_kappa": "-1/12",
+          "k1x1": "3/4",
+          "long_inertia": [
+            1,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            4,
+            0,
+            0
+          ]
+        },
+        "1/2": {
+          "exact_kappa": "1/72",
+          "k1x1": "7/8",
+          "long_inertia": [
+            1,
+            1,
+            0
+          ]
+        },
+        "2": {
+          "cartan_L": {
+            "active_dim": 2,
+            "cartan_dim": 14,
+            "exact_match": true
+          },
+          "cartan_S": {
+            "active_dim": 4,
+            "cartan_dim": 14,
+            "exact_match": true
+          },
+          "exact_kappa": "-7/24",
+          "k1x1": "1/2",
+          "long_inertia": [
+            1,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            4,
+            0,
+            0
+          ]
+        },
+        "3": {
+          "exact_kappa": "-23/44",
+          "k1x1": "1/4",
+          "long_inertia": [
+            1,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            4,
+            0,
+            0
+          ]
+        },
+        "4": {
+          "cartan_L": {
+            "active_dim": 2,
+            "cartan_dim": 14,
+            "exact_match": true
+          },
+          "cartan_S": {
+            "active_dim": 4,
+            "cartan_dim": 14,
+            "exact_match": true
+          },
+          "exact_kappa": "-55/72",
+          "k1x1": "0",
+          "long_inertia": [
+            1,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            4,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "C3": {
+      "length4_equals_chevalley": true,
+      "params": {
+        "1": {
+          "exact_kappa": "-1/6",
+          "k1x1": "7/4",
+          "long_inertia": [
+            3,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            8,
+            0,
+            0
+          ]
+        },
+        "1/2": {
+          "exact_kappa": "-35/696",
+          "k1x1": "15/8",
+          "long_inertia": [
+            3,
+            1,
+            0
+          ]
+        },
+        "2": {
+          "cartan_L": {
+            "active_dim": 4,
+            "cartan_dim": 34,
+            "exact_match": true
+          },
+          "cartan_S": {
+            "active_dim": 8,
+            "cartan_dim": 34,
+            "exact_match": true
+          },
+          "exact_kappa": "-13/33",
+          "k1x1": "3/2",
+          "long_inertia": [
+            3,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            8,
+            0,
+            0
+          ]
+        },
+        "3": {
+          "exact_kappa": "-5/8",
+          "k1x1": "5/4",
+          "long_inertia": [
+            3,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            8,
+            0,
+            0
+          ]
+        },
+        "4": {
+          "cartan_L": {
+            "active_dim": 4,
+            "cartan_dim": 34,
+            "exact_match": true
+          },
+          "cartan_S": {
+            "active_dim": 8,
+            "cartan_dim": 34,
+            "exact_match": true
+          },
+          "exact_kappa": "-119/138",
+          "k1x1": "1",
+          "long_inertia": [
+            3,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            8,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "C4": {
+      "length4_equals_chevalley": true,
+      "params": {
+        "1": {
+          "exact_kappa": "-1/5",
+          "k1x1": "11/4",
+          "long_inertia": [
+            5,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            12,
+            0,
+            0
+          ]
+        },
+        "1/2": {
+          "exact_kappa": "-3/38",
+          "k1x1": "23/8",
+          "long_inertia": [
+            5,
+            1,
+            0
+          ]
+        },
+        "2": {
+          "exact_kappa": "-7/16",
+          "k1x1": "5/2",
+          "long_inertia": [
+            5,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            12,
+            0,
+            0
+          ]
+        },
+        "3": {
+          "exact_kappa": "-31/46",
+          "k1x1": "9/4",
+          "long_inertia": [
+            5,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            12,
+            0,
+            0
+          ]
+        },
+        "4": {
+          "exact_kappa": "-73/80",
+          "k1x1": "2",
+          "long_inertia": [
+            5,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            12,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "C5": {
+      "length4_equals_chevalley": true,
+      "params": {
+        "1": {
+          "exact_kappa": "-13/60",
+          "k1x1": "15/4",
+          "long_inertia": [
+            7,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            16,
+            0,
+            0
+          ]
+        },
+        "1/2": {
+          "exact_kappa": "-349/3720",
+          "k1x1": "31/8",
+          "long_inertia": [
+            7,
+            1,
+            0
+          ]
+        },
+        "2": {
+          "exact_kappa": "-62/135",
+          "k1x1": "7/2",
+          "long_inertia": [
+            7,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            16,
+            0,
+            0
+          ]
+        },
+        "3": {
+          "exact_kappa": "-7/10",
+          "k1x1": "13/4",
+          "long_inertia": [
+            7,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            16,
+            0,
+            0
+          ]
+        },
+        "4": {
+          "exact_kappa": "-367/390",
+          "k1x1": "3",
+          "long_inertia": [
+            7,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            16,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "C6": {
+      "length4_equals_chevalley": true,
+      "params": {
+        "1": {
+          "exact_kappa": "-19/84",
+          "k1x1": "19/4",
+          "long_inertia": [
+            9,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            20,
+            0,
+            0
+          ]
+        },
+        "1/2": {
+          "exact_kappa": "-337/3288",
+          "k1x1": "39/8",
+          "long_inertia": [
+            9,
+            1,
+            0
+          ]
+        },
+        "2": {
+          "exact_kappa": "-215/456",
+          "k1x1": "9/2",
+          "long_inertia": [
+            9,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            20,
+            0,
+            0
+          ]
+        },
+        "3": {
+          "exact_kappa": "-123/172",
+          "k1x1": "17/4",
+          "long_inertia": [
+            9,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            20,
+            0,
+            0
+          ]
+        },
+        "4": {
+          "exact_kappa": "-23/24",
+          "k1x1": "4",
+          "long_inertia": [
+            9,
+            1,
+            0
+          ],
+          "short_gt_long": [
+            20,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "suite4_Bn_weighted": {
+    "chevalley": {
+      "B3": {
+        "QS_triv_exact": true,
+        "bracket": {
+          "hi": "-24579/40000",
+          "in_hi": [
+            5,
+            0,
+            1
+          ],
+          "in_lo": [
+            6,
+            0,
+            0
+          ],
+          "lo": "-307239/500000"
+        },
+        "cartan_L": {
+          "active_dim": 6,
+          "cartan_dim": 34,
+          "exact_match": true
+        },
+        "cartan_S": {
+          "active_dim": 8,
+          "cartan_dim": 34,
+          "exact_match": true
+        },
+        "dominant_orbit": "L",
+        "k1x1": "1",
+        "other_orbit_gt_hi": [
+          8,
+          0,
+          0
+        ]
+      },
+      "B4": {
+        "QS_triv_exact": true,
+        "bracket": {
+          "hi": "-719149/500000",
+          "in_hi": [
+            11,
+            0,
+            1
+          ],
+          "in_lo": [
+            12,
+            0,
+            0
+          ],
+          "lo": "-1438301/1000000"
+        },
+        "dominant_orbit": "S",
+        "k1x1": "2",
+        "other_orbit_gt_hi": [
+          10,
+          0,
+          0
+        ]
+      },
+      "B5": {
+        "QS_triv_exact": true,
+        "bracket": {
+          "hi": "-60739/25000",
+          "in_hi": [
+            15,
+            0,
+            1
+          ],
+          "in_lo": [
+            16,
+            0,
+            0
+          ],
+          "lo": "-2429563/1000000"
+        },
+        "dominant_orbit": "S",
+        "k1x1": "3",
+        "other_orbit_gt_hi": [
+          14,
+          0,
+          0
+        ]
+      },
+      "B6": {
+        "QS_triv_exact": true,
+        "bracket": {
+          "hi": "-3425103/1000000",
+          "in_hi": [
+            19,
+            0,
+            1
+          ],
+          "in_lo": [
+            20,
+            0,
+            0
+          ],
+          "lo": "-214069/62500"
+        },
+        "dominant_orbit": "S",
+        "k1x1": "4",
+        "other_orbit_gt_hi": [
+          18,
+          0,
+          0
+        ]
+      }
+    },
+    "length": {
+      "B3": {
+        "bracket": {
+          "hi": "30217/40000",
+          "in_hi": [
+            5,
+            0,
+            1
+          ],
+          "in_lo": [
+            6,
+            0,
+            0
+          ],
+          "lo": "755423/1000000"
+        },
+        "cartan_L": {
+          "active_dim": 6,
+          "cartan_dim": 34,
+          "exact_match": true
+        },
+        "cartan_S": {
+          "active_dim": 8,
+          "cartan_dim": 34,
+          "exact_match": true
+        },
+        "k1x1": "45/8",
+        "short_gt_hi": [
+          8,
+          0,
+          0
+        ]
+      },
+      "B4": {
+        "bracket": {
+          "hi": "1720277/1000000",
+          "in_hi": [
+            9,
+            0,
+            1
+          ],
+          "in_lo": [
+            10,
+            0,
+            0
+          ],
+          "lo": "68811/40000"
+        },
+        "k1x1": "85/8",
+        "short_gt_hi": [
+          12,
+          0,
+          0
+        ]
+      },
+      "B5": {
+        "bracket": {
+          "hi": "2699923/1000000",
+          "in_hi": [
+            13,
+            0,
+            1
+          ],
+          "in_lo": [
+            14,
+            0,
+            0
+          ],
+          "lo": "2699921/1000000"
+        },
+        "k1x1": "117/8",
+        "short_gt_hi": [
+          16,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "suite5_G2_F4_weighted_and_thresholds": {
+    "F4_chevalley": {
+      "QL_exact": true,
+      "k1x1": "4",
+      "long_bracket": {
+        "hi": "-199853/200000",
+        "in_hi": [
+          13,
+          0,
+          1
+        ],
+        "in_lo": [
+          14,
+          0,
+          0
+        ],
+        "lo": "-499633/500000"
+      },
+      "short_strict_pd": [
+        20,
+        0,
+        0
+      ]
+    },
+    "F4_lam_c_threshold": {
+      "hi": "69/25",
+      "in_hi_L": [
+        13,
+        0,
+        1
+      ],
+      "in_lo_L": [
+        14,
+        0,
+        0
+      ],
+      "in_lo_S": [
+        20,
+        0,
+        0
+      ],
+      "lo": "11/4"
+    },
+    "F4_length": {
+      "QL_exact": true,
+      "k1x1": "103/8",
+      "long_bracket": {
+        "hi": "1914457/1000000",
+        "in_hi": [
+          13,
+          0,
+          1
+        ],
+        "in_lo": [
+          14,
+          0,
+          0
+        ],
+        "lo": "239307/125000"
+      },
+      "short_gt_hi": [
+        20,
+        0,
+        0
+      ]
+    },
+    "G2_chevalley": {
+      "QL_exact": true,
+      "cartan_L": {
+        "active_dim": 4,
+        "cartan_dim": 22,
+        "exact_match": true
+      },
+      "cartan_S": {
+        "active_dim": 6,
+        "cartan_dim": 22,
+        "exact_match": true
+      },
+      "dominant_orbit": "S",
+      "k1x1": "-11/4",
+      "long_gt_hi": [
+        4,
+        0,
+        0
+      ],
+      "short_bracket": {
+        "hi": "-1874713/500000",
+        "in_hi": [
+          5,
+          0,
+          1
+        ],
+        "in_lo": [
+          6,
+          0,
+          0
+        ],
+        "lo": "-3749427/1000000"
+      }
+    },
+    "G2_lam_c_threshold": {
+      "hi": "31/20",
+      "in_hi_L": [
+        3,
+        0,
+        1
+      ],
+      "in_lo_L": [
+        4,
+        0,
+        0
+      ],
+      "in_lo_S": [
+        6,
+        0,
+        0
+      ],
+      "lo": "77/50"
+    },
+    "G2_length": {
+      "QL_exact": true,
+      "cartan_L": {
+        "active_dim": 4,
+        "cartan_dim": 22,
+        "exact_match": true
+      },
+      "cartan_S": {
+        "active_dim": 6,
+        "cartan_dim": 22,
+        "exact_match": true
+      },
+      "k1x1": "49/12",
+      "long_bracket": {
+        "hi": "13473/50000",
+        "in_hi": [
+          3,
+          0,
+          1
+        ],
+        "in_lo": [
+          4,
+          0,
+          0
+        ],
+        "lo": "269459/1000000"
+      },
+      "short_gt_hi": [
+        6,
+        0,
+        0
+      ]
+    }
+  },
+  "suite6_F4_self_dual_RG_bridge": {
+    "g=1": {
+      "Q_RG_exact_match": true,
+      "k1x1": "17/2",
+      "long_bracket": {
+        "hi": "107803/62500",
+        "in_hi": [
+          13,
+          0,
+          1
+        ],
+        "in_lo": [
+          14,
+          0,
+          0
+        ],
+        "lo": "1724847/1000000"
+      },
+      "self_dual_QL_eq_QS": true,
+      "short_bracket": {
+        "hi": "107803/62500",
+        "in_hi": [
+          13,
+          0,
+          1
+        ],
+        "in_lo": [
+          14,
+          0,
+          0
+        ],
+        "lo": "1724847/1000000"
+      }
+    },
+    "g=1/2": {
+      "Q_RG_exact_match": true,
+      "k1x1": "103/16",
+      "long_bracket": {
+        "hi": "618413/500000",
+        "in_hi": [
+          13,
+          0,
+          1
+        ],
+        "in_lo": [
+          14,
+          0,
+          0
+        ],
+        "lo": "154603/125000"
+      },
+      "self_dual_QL_eq_QS": true,
+      "short_bracket": {
+        "hi": "618413/500000",
+        "in_hi": [
+          13,
+          0,
+          1
+        ],
+        "in_lo": [
+          14,
+          0,
+          0
+        ],
+        "lo": "154603/125000"
+      }
+    },
+    "g=2": {
+      "Q_RG_exact_match": true,
+      "k1x1": "12",
+      "long_bracket": {
+        "hi": "634937/250000",
+        "in_hi": [
+          13,
+          0,
+          1
+        ],
+        "in_lo": [
+          14,
+          0,
+          0
+        ],
+        "lo": "2539747/1000000"
+      },
+      "self_dual_QL_eq_QS": true,
+      "short_bracket": {
+        "hi": "634937/250000",
+        "in_hi": [
+          13,
+          0,
+          1
+        ],
+        "in_lo": [
+          14,
+          0,
+          0
+        ],
+        "lo": "2539747/1000000"
+      }
+    },
+    "g=3": {
+      "Q_RG_exact_match": true,
+      "k1x1": "15",
+      "long_bracket": {
+        "hi": "3175763/1000000",
+        "in_hi": [
+          13,
+          0,
+          1
+        ],
+        "in_lo": [
+          14,
+          0,
+          0
+        ],
+        "lo": "1587881/500000"
+      },
+      "self_dual_QL_eq_QS": true,
+      "short_bracket": {
+        "hi": "3175763/1000000",
+        "in_hi": [
+          13,
+          0,
+          1
+        ],
+        "in_lo": [
+          14,
+          0,
+          0
+        ],
+        "lo": "1587881/500000"
+      }
+    },
+    "g=4": {
+      "Q_RG_exact_match": true,
+      "k1x1": "18",
+      "long_bracket": {
+        "hi": "919319/250000",
+        "in_hi": [
+          13,
+          0,
+          1
+        ],
+        "in_lo": [
+          14,
+          0,
+          0
+        ],
+        "lo": "1838637/500000"
+      },
+      "self_dual_QL_eq_QS": true,
+      "short_bracket": {
+        "hi": "919319/250000",
+        "in_hi": [
+          13,
+          0,
+          1
+        ],
+        "in_lo": [
+          14,
+          0,
+          0
+        ],
+        "lo": "1838637/500000"
+      }
+    }
+  },
+  "version": "v1"
+}

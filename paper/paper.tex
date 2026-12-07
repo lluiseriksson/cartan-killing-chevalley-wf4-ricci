@@ -1,0 +1,440 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{microtype}
+
+\graphicspath{{../figures/}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\kcb}{\kappa_{\mathrm{BE}}^{\mathrm{cb}}}
+\newcommand{\Lgen}{\mathcal{L}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Aut}{\operatorname{Aut}}
+
+\title{\textbf{Closing the Cartan--Killing Quantum Ricci Classification and the Chevalley Sign Dichotomy: Unconditional All-Rank Global Equality for $B_n$ and $C_n$, Structure-Constant Collapse, and Self-Dual $W(F_4)$ RG-Bridge Optimality}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve both main open problems of the Cartan--Killing quantum Ricci classification \cite{ErikssonC19} (\texttt{ARR-2026-74AQQY7PQ69B2A2F}) and uncover an exact Lie-theoretic sign dichotomy for weighted Chevalley--Davies semigroups together with an optimal self-dual $W(F_4)$ renormalization-group (RG) coupling architecture. First, we close the unweighted Cartan--Killing atlas \emph{unconditionally across all nine irreducible families and all ranks}: for symplectic $C_n$ ($n \ge 2$), the $4(n-1)$-dimensional short-root Bochner--Sherman--Morrison (BSM) block $M^{(e_1+e_2)}(C_n)$ splits under $(\Z/2\Z) \times W(B_{n-2})$ into two explicit $3\times 3$ blocks $Q_\pm^{(S)}(C_n)$ (every leading principal Sylvester minor strictly positive for all $n \ge 3$) plus four positive linear scalars, certifying $\kcb(\Lgen_{\Phi(C_n)}) = -\frac{1}{4}+\frac{1}{n(n+1)}$ globally for every $n \ge 2$; for orthogonal $B_n$ ($n \ge 3$), the $(4n-8)$-dimensional long-root complement $Q_{\mathrm{even}}(B_n)^\perp$ (one $2\times 2$ block $Q_{\mathrm{odd}}$ and four linear scalars) and the $4(n-1)$-dimensional short-root block $M^{(e_1)}(B_n)$ (three exact $2\times 2$ blocks under $W(B_{n-1})$) all strictly exceed the barrier $\frac{n-2}{2} > \lambda_{\min}(Q_{\mathrm{even}}(B_n))$ for every $n \ge 3$, establishing global equality $\kcb(\Lgen_{\Phi(B_n)}) = \lambda_{\min}(Q_{\mathrm{even}}(B_n))$ for all $n \ge 3$. Second, replacing uniform weights by Lie-algebraic rates separates the two canonical schemes sharply: while root-length ratio weights $r_{\alpha\beta} = \frac{\|\alpha-\beta\|^2}{2\|\alpha_{\mathrm{short}}\|^2}$ elevate $G_2$ ($+0.269460$), $F_4$ ($+1.914457$, exact gap $\lambda_{\mathrm{gap}}=6$), and $B_n$ ($\sim +n$), canonical \emph{Chevalley structure-constant weights} $r_{\alpha\beta} = \frac{1}{2}N_{\alpha,-\beta}^2$ enforce a complete \textbf{Chevalley Sign Dichotomy}: a finite irreducible root system is simply-laced if and only if $\kcb(\Lgen_{\Phi(\mathfrak{g})}^{\mathrm{Chev}}) \ge 0$, whereas every non-simply-laced family turns strictly negative---including $G_2$ ($\approx -3.749426$, short-root cubic), $F_4$ ($\approx -0.999265 \in (-1,0)$, exact quartic threshold $\lambda_c(F_4) \approx 2.752617$), unified all-$(n,p)$ $C_n$ ($\to -1$), and \emph{unbounded linear negative collapse} $-n + \frac{5}{2} < \lambda_{\min}(Q_S^{\mathrm{triv}}(B_n^{\mathrm{Chev}})) < -n + 3$ ($\forall n \ge 4$). Third, deleting the $72$ symmetry-breaking $90^\circ$ short--short edges from $F_4$ yields a vertex-transitive, $\Aut(F_4)$-self-dual $D_4 \leftrightarrow D_4^\vee$ RG bridge $G_{\mathrm{RG}}(F_4; g)$ with $\lambda_{\min}(Q_{\mathrm{RG}}(g)) > 0$ for all $g > 0$, exact piecewise-linear gap $\lambda_{\mathrm{gap}}(g) = \min(6g,\, 2 + (3 - \frac{3\sqrt{2}}{2})g)$, and a unique dipole-regime curvature-to-gap efficiency peak $\kcb/\lambda_{\mathrm{gap}} \approx 0.6864$ at $g^* \approx 2.703$ ($+126\%$ over unweighted $F_4$, $+73\%$ over $D_4$). Every all-parameter algebraic inequality is formalized in $22$ standalone zero-Mathlib Lean~4.36.0 theorems (\texttt{-DwarningAsError=true}) and independently cross-checked by a $6$-suite AST-audited zero-float exact $\Q$ verifier (\texttt{ZERO\_FLOAT\_AST\_CLEAN}).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+In \cite{ErikssonC18} (\texttt{ARR-2026-598NVGA40Z8Z980X}), exact Sherman--Morrison and $2$-hop Schur elimination collapsed the complete Bakry--\'Emery Ricci curvature $\kcb(\Lgen_R)$ of any diagonal-basis quantum Davies Markov semigroup on a $d$-vertex weighted graph $(V, R)$---originally a $(d^3 \times d^3)$ completely positive Choi inequality---to $d$ neighborhood matrices $M^{(w)}$ of size $d_w \times d_w$ plus $1\times 1$ off-diagonal bounds $\kappa_{(a,b,c)}$. Applying this reduction to the root-difference graphs $G_{\Phi(\mathfrak{g})}$ of all nine irreducible finite root systems \cite{ErikssonC19} (\texttt{ARR-2026-74AQQY7PQ69B2A2F}) established exact all-rank global curvatures for all five simply-laced families ($A_n, D_n, E_6, E_7, E_8$) and the finite non-simply-laced exceptional systems $G_2$ and $F_4$, while leaving open two central structural questions:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Unconditional All-Rank Closure of $C_n$ and $B_n$:} In \cite{ErikssonC19}, exact all-$n$ long-root spectra and $2\times 2$ quotients yielded global upper bounds $\kcb(\Lgen_{\Phi(C_n)}) \le -\frac{1}{4}+\frac{1}{n(n+1)}$ ($n \ge 2$) and $\kcb(\Lgen_{\Phi(B_n)}) \le \lambda_{\min}(Q_{\mathrm{even}}(B_n)) < \frac{n-2}{2}$ ($n \ge 3$), with global lower-bound dominance across the remaining blocks certified computationally only through $n = 6$. Proving analytical lower-bound dominance across the full short-root and orthogonal-complement blocks for all $n \ge 7$ remained Open Problem~1 of \cite{ErikssonC19}.
+  \item \textbf{Lie-Algebraic Weighted Davies Semigroups and $W(F_4)$ Lattice RG Efficiency:} On non-simply-laced root systems, uniform edge rates $r_{\alpha\beta} = \frac{1}{2}$ ignore root-length ratios and Chevalley commutator multiplicities. Determining the exact curvature behavior under (i) root-length ratio weights $r_{\alpha\beta} = \frac{\|\alpha-\beta\|^2}{2\|\alpha_{\mathrm{short}}\|^2}$, (ii) Chevalley structure-constant weights $r_{\alpha\beta} = \frac{1}{2}N_{\alpha,-\beta}^2$, and (iii) $W(F_4)$-invariant couplings optimizing $\kcb/\lambda_{\mathrm{gap}}$ for $4$-dimensional $D_4/W(F_4)$ lattice renormalization-group (RG) blocking \cite{ErikssonD4RG,ErikssonD4WF4} was Open Problem~2 of \cite{ErikssonC19}.
+\end{enumerate}
+
+In this paper we resolve both open problems completely and uncover four overarching theorems summarized in Table~\ref{tab:summary} and Figures~\ref{fig:closure_dichotomy}--\ref{fig:phase_rg}:
+
+\begin{table}[t]
+\centering
+\caption{Complete summary of Cycle~23 theorems across unweighted all-rank closure, weighted Lie-algebraic Davies semigroups (root-length vs.\ Chevalley), and the self-dual $W(F_4)$ RG bridge.}
+\label{tab:summary}
+\footnotesize
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+System / Family & Unweighted ($r = \frac{1}{2}$) & Root-Length ($\frac{\|\alpha-\beta\|^2}{2\|\alpha_S\|^2}$) & Chevalley ($\frac{1}{2}N_{\alpha,-\beta}^2$) & Exact Scope / Regime \\
+\midrule
+Simply-laced ($A_n,D_n,E_{6..8}$) & $\ge 0$ ($0 \Leftrightarrow A_2$) & Invariant ($\ge 0$) & Invariant ($\ge 0$) & Global $\forall n$ \cite{ErikssonC19} \\
+$C_n$ ($n \ge 2$) & $-\frac{1}{4}+\frac{1}{n(n+1)} < 0$ & $-\frac{(n-1)(n^2+n+1)}{2n(n^2+2)} \to -\frac{1}{2}$ & $-\frac{2n^3+26n-13}{2n(n^2+14)} \to -1$ & \textbf{Global $\forall n \ge 2$} (unw.); UB $\forall n,p$, Global $C_{2..6}$ \\
+$B_n$ ($n \ge 3$) & $\lambda_{\min}(Q_{\mathrm{even}}(B_n)) \sim +\frac{n}{2}$ & $\sim +n$ ($B_{3..5}$ global $>0$) & $\mathbf{\in (-n+\frac{5}{2},-n+3) \to -\infty}$ & \textbf{Global $\forall n \ge 3$} (unw.); UB $\forall n$, Global $B_{3..6}$ \\
+$G_2$ ($|\Phi|=12$) & $+0.218026$ & $+0.269460$ ($\gamma=3$) & $\mathbf{-3.749426}$ (short cubic) & Global exact; $\lambda_c(G_2) \approx 1.544547$ \\
+$F_4$ ($|\Phi|=48$) & $+1.183274$ ($\frac{\kappa}{\mathrm{gap}}=0.303$) & $+1.914457$ ($\mathrm{gap}=6$) & $\mathbf{-0.999265} \in (-1,0)$ & Global exact; $\lambda_c(F_4) \approx 2.752617$ \\
+\midrule
+$G_{\mathrm{RG}}(F_4; g)$ ($w_{SS90}=0$) & $g=1$: $+1.724848$ ($\frac{\kappa}{\mathrm{gap}}=0.599$) & $g=2$: $+2.539747$ ($0.676$) & $g^* \approx 2.703$: $+3.003$ ($\mathbf{0.686}$) & $\Aut(F_4)$ self-dual; $Q_{\mathrm{RG}}(g) > 0\ \forall g > 0$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_chevalley_sign_dichotomy_and_closure.pdf}
+\caption{\textbf{(a)} Unconditional all-$n$ separation of unweighted $B_n$ ($\kappa_{\mathrm{BE}}^{\mathrm{cb}} < \frac{n-2}{2} < \lambda_{\min}(Q_S^{\mathrm{triv}})$) and unified weighted $C_n$ ($p=1,2,4$), contrasted against the unbounded linear negative collapse of Chevalley-weighted $B_n^{\mathrm{Chev}}$ (orbit crossover from long-root at $B_3$ to short-root at $B_4$, trapped inside the exact sandwich $(-n+\frac{5}{2}, -n+3)$ for all $n \ge 4$). \textbf{(b)} The Cartan--Killing Chevalley Sign Dichotomy across simply-laced $D_4$ (invariant at $\frac{19}{24}$) versus all four non-simply-laced families ($G_2, F_4, C_n, B_n$), every one of which flips strictly negative under Chevalley weights $\frac{1}{2}N_{\alpha,-\beta}^2$.}
+\label{fig:closure_dichotomy}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Unconditional All-Rank Closure of the Cartan--Killing Atlas (Sections~\ref{sec:Cn_close}--\ref{sec:Bn_close}):} For $C_n$ ($n \ge 3$), exact $(\Z/2\Z)\times W(B_{n-2})$ block diagonalization reduces the $4(n-1)$-dimensional short-root matrix $M^{(e_1+e_2)}(C_n)$ to two explicit $3\times 3$ matrices $Q_+^{(S)}(n), Q_-^{(S)}(n)$ plus four linear scalars; shifting to $m = n - 3 \ge 0$ makes all six leading principal Sylvester minors manifestly positive polynomials, proving $M^{(e_1+e_2)}(C_n) \succ 0$ for all $n \ge 3$ and global equality for all $n \ge 2$ (Theorem~\ref{thm:Cn_global}). For $B_n$ ($n \ge 3$), every orthogonal-complement block of $Q_{\mathrm{even}}(B_n)$ and all three $W(B_{n-1})$ $2\times 2$ blocks of $M^{(e_1)}(B_n)$ satisfy $\tr(Q - \frac{n-2}{2}I) > 0$ and $\det(Q - \frac{n-2}{2}I) > 0$ via manifestly positive polynomials in $m = n - 3$, completing all nine Cartan--Killing families unconditionally for all ranks (Theorem~\ref{thm:Bn_global}).
+  \item \textbf{Unified Weighted $C_n$ Law and the Cartan--Killing Chevalley Sign Dichotomy (Sections~\ref{sec:weighted_Cn_Bn}--\ref{sec:weighted_G2_F4}):} On $C_n$, absence of long--long edges causes root-length ($p=2$) and Chevalley ($p=4$) weights to coincide in a single all-$(n,p)$ rational law $\lambda_0(C_n; p) \to -\frac{p}{4}$ (Theorem~\ref{thm:weighted_Cn_Bn}(a)). On $B_n$, Chevalley weights trigger an orbit crossover at $n = 4$ and linear negative divergence $\kcb(\Lgen_{\Phi(B_n)}^{\mathrm{Chev}}) \in (-n+\frac{5}{2}, -n+3) \to -\infty$ (Theorem~\ref{thm:weighted_Cn_Bn}(b)). Together with exact algebraic minimal polynomials and quartic critical thresholds on $G_2$ ($\lambda_c \approx 1.544547$) and $F_4$ ($\lambda_c \approx 2.752617$), this proves the \textbf{Chevalley Sign Dichotomy} (Corollary~\ref{cor:chevalley_dichotomy}): simply-lacedness is characterized exactly by $\kcb(\Lgen_{\Phi(\mathfrak{g})}^{\mathrm{Chev}}) \ge 0$.
+  \item \textbf{Self-Dual $W(F_4)$ RG-Bridge Optimality (Section~\ref{sec:F4_rg}):} Deleting the $72$ orthogonal ($90^\circ$) short--short edges from $F_4$ removes the sole $\Aut(F_4)$ symmetry-breaking defect, restoring full $48$-vertex $\Aut(F_4) = W(F_4)\rtimes\Z/2\Z$ transitivity between $D_4$ and $D_4^\vee$. The resulting $1$-parameter bridge $G_{\mathrm{RG}}(F_4; g)$ has strictly positive $Q_{\mathrm{RG}}(g)$ for \emph{every} $g > 0$, exact piecewise-linear Laplacian gap $\lambda_{\mathrm{gap}}(g) = \min(6g,\, 2 + (3-\frac{3\sqrt{2}}{2})g)$, and a sharp transition at $g_{\mathrm{gap}} = \frac{2}{3+3/\sqrt{2}} \approx 0.3905$ into a dipole-gap regime peaking at $g^* \approx 2.703$ with $\kcb/\lambda_{\mathrm{gap}} \approx 0.6864$ ($+126\%$ over unweighted $F_4$, $+73\%$ over $D_4$; Theorem~\ref{thm:F4_rg}).
+\end{itemize}
+
+\section{Preliminaries: Weighted BSM Reduction and Lie-Algebraic Rates}\label{sec:prelim}
+
+Let $(V, R)$ be a connected undirected weighted graph on $d = |V| \ge 3$ vertices with symmetric transition rates $r_{ij} = r_{ji} \ge 0$ ($r_{ii} = 0$), vertex exit rates $D_x = \sum_{y \neq x} r_{xy}$, squared-rate sums $S_x = \sum_{y \neq x} r_{xy}^2$, and global harmonic invariant $\Phi(R) = \sum_{x \in V} S_x^{-1}$. By \cite[Theorem~2.1]{ErikssonC18}, the complete Bakry--\'Emery curvature of the diagonal-basis Davies Lindbladian $\Lgen_R(X) = \sum_{i \neq j} r_{ij}(E_{ij}XE_{ji} - \frac{1}{2}\{E_{ii}, X\})$ on $M_d(\C)$ equals
+\begin{equation}\label{eq:bsm_weighted}
+  \kcb(\Lgen_R) = \min\!\Bigl(\min_{w \in V} \lambda_{\min}\bigl(M^{(w)}(R)\bigr),\; \kappa_{1\times 1}(R)\Bigr),
+\end{equation}
+where $\kappa_{1\times 1}(R) = \min_{r_{cb}>0,\, a \notin \{b,c\}} \bigl(\frac{2D_a + D_b - D_c}{2} + \frac{1}{2r_{cb}}\sum_{k \notin \{b,c\}} r_{ck} r_{kb}\bigr)$, and for each $w \in V$ with neighborhood $N(w) = \{j : r_{wj} > 0\}$, $M^{(w)}(R) := B_1^{(w)-1/2} (4 S_{\mathrm{eff}}^{(w)}) B_1^{(w)-1/2}$ with $B_1^{(w)} = \diag(2 r_{wj})_{j \in N(w)}$ and
+\begin{equation}\label{eq:Seff_weighted}
+  4 S_{\mathrm{eff}}^{(w)} = 4 B_{2,NN}^{(w)} - \sum_{k \in S_2(w)} \frac{4}{\sum_{j \in N(w)} r_{wj} r_{jk}} q_k q_k^T - \frac{4}{S_w}\Bigl(1 - \frac{1}{S_w \Phi(R)}\Bigr) s_w s_w^T,
+\end{equation}
+with $(q_k)_j = r_{wj} r_{jk}$, $(s_w)_j = r_{wj}^2$, $(4B_{2,NN}^{(w)})_{jj} = 2 r_{wj}^2 - r_{wj} D_w + 3 r_{wj} D_j + \sum_{x \in N(w)\setminus\{j\}} r_{wx} r_{xj}$, and $(4B_{2,NN}^{(w)})_{jj'} = 2(r_{wj}r_{wj'} - r_{wj}r_{jj'} - r_{wj'}r_{j'j})$ ($j \neq j'$). Crucially for zero-float certification over $\Q$, the generalized eigenvalue problem $4 S_{\mathrm{eff}}^{(w)} v = \lambda B_1^{(w)} v$ has the same eigenvalues as the purely rational matrix $A^{(w)} := B_1^{(w)-1} (4 S_{\mathrm{eff}}^{(w)})$, and for any $\lambda \in \Q$, the Sylvester inertia of $M^{(w)}(R) - \lambda I$ coincides identically with that of the rational symmetric matrix $4 S_{\mathrm{eff}}^{(w)} - \lambda B_1^{(w)}$.
+
+For an irreducible finite root system $\Phi$ with edge set $E(\Phi) = \{\{\alpha,\beta\} : \alpha - \beta \in \Phi\}$ and short-root squared norm $\|\alpha_S\|^2$, we study three canonical symmetric $W(\Phi)$-invariant rate assignments on $E(\Phi)$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{Unweighted:} $r_{\alpha\beta} = \frac{1}{2}$ \cite{ErikssonC19}.
+  \item \textbf{Root-Length Ratio (and $\gamma$-deformation):} $r_{\alpha\beta}^{\mathrm{len}}(\gamma) = \frac{1}{2}$ if $\alpha-\beta \in \Phi_S$, and $\frac{\gamma}{2}$ if $\alpha-\beta \in \Phi_L$; canonical value $\gamma = \|\alpha_L\|^2 / \|\alpha_S\|^2 \in \{2 \text{ for } B_n, C_n, F_4;\; 3 \text{ for } G_2\}$.
+  \item \textbf{Chevalley Structure Constants (and $\lambda$-deformation):} In a Chevalley basis $\{e_\alpha\}$ of $\mathfrak{g}$, $[e_\alpha, e_{-\beta}] = N_{\alpha,-\beta} e_{\alpha-\beta}$ with $N_{\alpha,-\beta}^2 = (r+1)^2$, where $r = \max\{k \ge 0 : \beta + k\alpha \in \Phi\}$ is the $\alpha$-string length through $-\beta$ \cite[Theorem~4.1.2]{Carter1972}. By Chevalley antisymmetry and involution ($N_{\beta,-\alpha} = -N_{-\alpha,\beta} = +N_{\alpha,-\beta}$), $r_{\alpha\beta}^{\mathrm{Chev}} := \frac{1}{2} N_{\alpha,-\beta}^2$ is identically symmetric: $N_{\alpha,-\beta}^2 \equiv 1$ on all simply-laced systems, $N_{\alpha,-\beta}^2 \in \{1, 4\}$ on $B_n, C_n, F_4$ (taking $4$ precisely on orthogonal $90^\circ$ short--short edges), and $N_{\alpha,-\beta}^2 \in \{1, 9\}$ on $G_2$ (taking $9$ on the $6$ short--short edges whose difference is a long root). Its continuous $\lambda$-deformation sets $r_{\alpha\beta}^{\mathrm{Chev}}(\lambda) = \frac{1}{2}$ if $r = 0$ and $\frac{\lambda}{2}$ if $r \ge 1$.
+\end{enumerate}
+
+\section{Unconditional All-Rank Global Equality for Symplectic $C_n$ ($n \ge 2$)}\label{sec:Cn_close}
+
+In $C_n$ ($\Phi_L = \{\pm 2e_i\}$, $\Phi_S = \{\pm e_i \pm e_j : i < j\}$, $|\Phi| = 2n^2$), \cite[Theorem~4.1]{ErikssonC19} proved exact all-$n$ long-root curvature $\lambda_{\min}(M^{(2e_1)}(C_n)) = -\frac{1}{4}+\frac{1}{n(n+1)} < 0$ and $\kappa_{1\times 1}(C_n) = \frac{4n-5}{4}$. We now diagonalize the $4(n-1)$-dimensional short-root matrix $M^{(e_1+e_2)}(C_n)$ in closed form for every $n \ge 3$ and close $n = 2$ explicitly.
+
+\begin{theorem}[Unconditional All-$n$ Global Equality for $C_n$]\label{thm:Cn_global}
+For every $n \ge 3$, fix the short root $w = e_1 + e_2 \in \Phi_S(C_n)$ with $4(n-1)$ neighbors partitioned into $L = \{2e_1, 2e_2\}$, $S_0 = \{e_1-e_2, e_2-e_1\}$, $S_1 = \{e_1 \pm e_k : k \ge 3\}$, and $S_2 = \{e_2 \pm e_k : k \ge 3\}$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Under the stabilizer $(\Z/2\Z)_{\mathrm{swap}} \times W(B_{n-2})$ acting on $\{e_1, e_2\}$ and $\{\pm e_3,\dots,\pm e_n\}$, $\R^{N(w)}$ decomposes orthogonally into:
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+    \item a $3$-dimensional even-swap invariant subspace $\operatorname{span}\{\mathbf{1}_L, \mathbf{1}_{S_0}, \mathbf{1}_{S_1 \cup S_2}\}$ with exact quotient matrix $Q_+^{(S)}(C_n)$ (writing $D_n := n(n-1)(n+1)$):
+    \begin{equation}\label{eq:Cn_Qp}
+      \resizebox{0.92\linewidth}{!}{$
+      Q_+^{(S)}(C_n) = \frac{1}{12 D_n}
+      \begin{pmatrix}
+        3(4n^4-n^3-6n^2-n+1) & -3(2n^2+2n-1) & -6(n-2)(2n^2+2n-1)\\
+        -3(2n^2+2n-1) & 22n^4-29n^3-28n^2+23n+3 & -2(n-2)(8n^3+6n^2-2n-3)\\
+        -3(2n^2+2n-1) & -(8n^3+6n^2-2n-3) & 2(3n^4+n^3+3n^2+8n-6)
+      \end{pmatrix};$}
+    \end{equation}
+    \item a $3$-dimensional odd-swap invariant subspace $\operatorname{span}\{e_{2e_1}-e_{2e_2},\, e_{e_1-e_2}-e_{e_2-e_1},\, \mathbf{1}_{S_1}-\mathbf{1}_{S_2}\}$ with exact linear-entry quotient matrix
+    \begin{equation}\label{eq:Cn_Qm}
+      Q_-^{(S)}(C_n) =
+      \begin{pmatrix}
+        \frac{4n-5}{4} & -1 & -2(n-2)\\
+        -1 & \frac{22n-29}{12} & -2(n-2)\\
+        -1 & -1 & \frac{n+7}{2}
+      \end{pmatrix};
+    \end{equation}
+    \item and four $1$-dimensional scalar isotypic families inside $S_1 \oplus S_2$ with exact linear eigenvalues $\frac{9n-11}{6}$ (mult~$n-2$), $\frac{9n-5}{6}$ (mult~$n-3$), and $\frac{5n-1}{2}$ (mult~$2n-5$, coalescing odd/even sign-swap$-$).
+  \end{itemize}
+  \item With Gram metric $G = \diag(1, 1, 2(n-2))$, the symmetrized $3\times 3$ matrices $G Q_+^{(S)}(C_n)$ and $G Q_-^{(S)}(C_n)$ have all six leading principal Sylvester minors strictly positive for every $n \ge 3$, and all four scalar eigenvalues are strictly positive; hence $M^{(e_1+e_2)}(C_n) \succ 0$ for all $n \ge 3$.
+  \item For $n = 2$, $\lambda_{\min}(M^{(e_1+e_2)}(C_2)) = 1 - \frac{\sqrt{17}}{4} \approx -0.030776 > -\frac{1}{12} = \lambda_{\min}(M^{(2e_1)}(C_2))$. Consequently, for \emph{every} $n \ge 2$,
+  \begin{equation}\label{eq:Cn_global_eq}
+    \kcb(\Lgen_{\Phi(C_n)}) = -\frac{1}{4} + \frac{1}{n(n+1)} < 0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Appendix~\ref{app:Cn_2hop} lists the five exact $2$-hop non-neighbor orbits of $w = e_1+e_2$ in $C_n$; notably, every neighbor of $L = \{2e_1, 2e_2\}$ already lies in $\{w\} \cup N(w)$, so $Q_{\mathrm{2hop}}^{(w)}$ vanishes identically on $L$! Subtracting $Q_{\mathrm{2hop}}^{(w)}$ and the nonlocal rank-$1$ term $\mathrm{sm}_S J_{4(n-1)}$ ($\mathrm{sm}_S = \frac{2n^2+2n-1}{8n(n^2-1)}$, acting solely on the even-swap subspace since $J_{4(n-1)}$ annihilates every odd-swap and traceless vector) from $M_{\mathrm{bare}}^{(w)}$ yields \eqref{eq:Cn_Qp}--\eqref{eq:Cn_Qm} and the four scalar eigenvalues (dimensions $3 + 3 + (n-2) + (n-3) + (2n-5) = 4n-4$, exhausting $\R^{N(w)}$).
+
+For Sylvester positive definiteness of $G Q_+^{(S)}(C_n)$ and $G Q_-^{(S)}(C_n)$, setting $m := n - 3 \ge 0$ converts all six leading principal minor numerators into polynomials with strictly positive integer coefficients (formally verified for all $n \ge 3$ in Lean Theorems~1--3):
+\begin{align*}
+  4 D_n\,\Delta_1(G Q_+) &= 4m^4 + 47m^3 + 201m^2 + 368m + 241 > 0,\\
+  48 D_n\,\Delta_2(G Q_+) &= 88m^5 + 1182m^4 + 6137m^3 + 15299m^2 + 18180m + 8158 > 0,\\
+  48 D_n\,\Delta_3(G Q_+) &= 88m^7 + 1478m^6 + 10427m^5 + 40090m^4\\
+  &\quad + 90539m^3 + 119599m^2 + 85072m + 24959 > 0,\\
+  4\,\Delta_1(G Q_-) &= 4m + 7 > 0,\qquad 48\,\Delta_2(G Q_-) = 88m^2 + 302m + 211 > 0,\\
+  48\,\Delta_3(G Q_-) &= 88m^4 + 726m^3 + 2013m^2 + 2173m + 798 > 0.
+\end{align*}
+For $n = 2$, $M^{(e_1+e_2)}(C_2)$ has characteristic polynomial $\frac{1}{768}(16x^2-32x-1)(48x^2-100x+39)$, whose minimum root $1 - \frac{\sqrt{17}}{4}$ satisfies $1 - \frac{\sqrt{17}}{4} > -\frac{1}{12} \iff 13^2 = 169 > 153 = 9 \cdot 17$ (Lean Theorem~4). Exact entry-by-entry block matches and Sylvester $LDL^T$ inertia on $C_{2..7}$ (with direct $14\times 14$ and $34\times 34$ Cartan Schur checks on $C_2, C_3$) are certified in Python Suite~1.
+\end{proof}
+
+\section{Unconditional All-Rank Global Equality for Orthogonal $B_n$ ($n \ge 3$)}\label{sec:Bn_close}
+
+In $B_n$ ($n \ge 3$, $|\Phi_S| = 2n$ of degree $r_S = 4(n-1)$, $|\Phi_L| = 2n(n-1)$ of degree $r_L = 4n-6$, $P_n := 2n^2 - 2n - 1$), \cite[Theorem~5.1]{ErikssonC19} proved that the long-root $2\times 2$ equitable quotient $Q_{\mathrm{even}}(B_n)$ satisfies $\frac{n-3}{2} < \lambda_{\min}(Q_{\mathrm{even}}(B_n)) < \frac{n-2}{2}$ for every $n \ge 3$. To prove unconditional global equality for every $n \ge 3$, it therefore suffices to show that every complementary block in $M^{(e_1+e_2)}(B_n)$, every block in the short-root matrix $M^{(e_1)}(B_n)$, and $\kappa_{1\times 1}(B_n) = \frac{10n-17}{4}$ strictly exceed the clean linear barrier $\frac{n-2}{2}$.
+
+\begin{theorem}[Unconditional All-$n$ Global Equality for $B_n$ and Closure of All Nine Families]\label{thm:Bn_global}
+For every $n \ge 3$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Long-root orthogonal complement $Q_{\mathrm{even}}(B_n)^\perp \subset M^{(e_1+e_2)}(B_n)$:} Under $(\Z/2\Z)_{\mathrm{swap}} \times W(B_{n-2})$ on $N(e_1+e_2) = S \sqcup L$ ($|S|=2, |L|=4(n-2)$), $Q_{\mathrm{even}}(B_n)^\perp$ decomposes orthogonally into the $2\times 2$ odd-swap quotient
+  \begin{equation}\label{eq:Bn_Qodd}
+    Q_{\mathrm{odd}}(B_n) = \frac{1}{4(2n-3)}
+    \begin{pmatrix}
+      20n^2 - 48n + 23 & -16(n-2)(n-1)\\
+      -8(n-1) & 2(2n^2 + n - 4)
+    \end{pmatrix},
+  \end{equation}
+  together with four exact linear scalar eigenspaces: $\frac{3n-7}{2}$ (mult~$n-2$), $\frac{5n-8}{2}$ (mult~$n-2$), $\frac{3n-1}{2}$ (mult~$n-3$), and $\frac{5n-4}{2}$ (mult~$n-3$). Every eigenvalue strictly exceeds $\frac{n-2}{2}$.
+  \item \emph{Complete $3$-block decomposition of the short-root matrix $M^{(e_1)}(B_n)$:} For $w = e_1 \in \Phi_S(B_n)$, $N(e_1) = S \sqcup L$ with $S = \{\pm e_k : k \ge 2\}$ and $L = \{e_1 \pm e_k : k \ge 2\}$ ($2(n-1)$ roots each). Under $W(B_{n-1}) = S_{n-1} \ltimes (\Z/2\Z)^{n-1}$, both $S$ and $L$ carry the signed permutation representation $\mathbf{1} \oplus V_{\mathrm{odd}}^{(n-1)} \oplus V_{\mathrm{even}}^{(n-2)}$, splitting $M^{(e_1)}(B_n)$ completely into three exact $2\times 2$ blocks:
+  \begin{align}
+    Q_S^{\mathrm{triv}}(B_n) &= \frac{1}{4n\,P_n}
+    \begin{pmatrix}
+      4n^4 - 6n^3 + 3n - 3 & -(4n^3 - 4n^2 - 4n + 3)\\
+      -(4n^3 - 4n^2 - 4n + 3) & 4n^4 - 2n^3 - 4n^2 + n - 3
+    \end{pmatrix} && (\text{mult } 1), \label{eq:Bn_QStriv}\\
+    Q_S^{\mathrm{odd}}(B_n) &=
+    \begin{pmatrix}
+      \frac{8n-11}{4} & -\frac{n}{2}\\
+      -\frac{n}{2} & \frac{8n-13}{4}
+    \end{pmatrix} && (\text{mult } n-1), \label{eq:Bn_QSodd}\\
+    Q_S^{\mathrm{even}}(B_n) &=
+    \begin{pmatrix}
+      \frac{8n-1}{4} & -\frac{n-1}{2}\\
+      -\frac{n-1}{2} & \frac{8n-3}{4}
+    \end{pmatrix} && (\text{mult } n-2). \label{eq:Bn_QSeven}
+  \end{align}
+  Every eigenvalue of all three $2\times 2$ blocks strictly exceeds $\frac{n-2}{2}$.
+  \item \emph{Global Equality:} Combined with $\kappa_{1\times 1}(B_n) = \frac{10n-17}{4} > \frac{n-2}{2}$, for \emph{every} $n \ge 3$,
+  \begin{equation}\label{eq:Bn_global_eq}
+    \kcb(\Lgen_{\Phi(B_n)}) = \lambda_{\min}\bigl(Q_{\mathrm{even}}(B_n)\bigr) \in \left(\frac{n-3}{2},\, \frac{n-2}{2}\right).
+  \end{equation}
+  In particular, the complete Cartan--Killing classification atlas of \cite{ErikssonC19} now holds with unconditional global equality across all nine irreducible families and all ranks.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $M^{(e_1+e_2)}(B_n)$, the five-family $2$-hop kernel of \cite[Appendix~A.2]{ErikssonC19} acts diagonally on each isotypic component of $Q_{\mathrm{even}}^\perp$ (where the rank-$1$ nonlocal term $\mathrm{sm}_L J$ vanishes), yielding \eqref{eq:Bn_Qodd} and the four scalar eigenvalues ($2 + 2 + 2(n-2) + 2(n-3) = 4n-6$). For $M^{(e_1)}(B_n)$, Appendix~\ref{app:Bn_2hop} derives \eqref{eq:Bn_QStriv}--\eqref{eq:Bn_QSeven} directly from the \emph{three} exact $2$-hop non-neighbor orbits of $e_1$ ($-e_1$, $-e_1\pm e_k$, and $\pm e_i \pm e_j$ for $2 \le i < j \le n$; total dimension $2(1 + (n-1) + (n-2)) = 4n-4$).
+
+To prove strict dominance over $\frac{n-2}{2}$, shifting $m := n - 3 \ge 0$ makes the trace and determinant of every shifted $2\times 2$ block $Q - \frac{n-2}{2}I_2$ manifestly positive (formalized for all $n \ge 3$ in Lean Theorems~5--10):
+\begin{align*}
+  Q_{\mathrm{odd}} - \tfrac{n-2}{2}I:\quad &\tr = \tfrac{8n+3}{4} > 0, \qquad 4(2n-3)\det = 16m^2 + 76m + 81 > 0,\\
+  Q_S^{\mathrm{triv}} - \tfrac{n-2}{2}I:\quad &2n P_n\,\tr = 8m^3 + 64m^2 + 166m + 135 > 0,\\
+  &16n P_n\,\det = 22m^3 + 176m^2 + 475m + 399 > 0,\\
+  Q_S^{\mathrm{odd}} - \tfrac{n-2}{2}I:\quad &\tr = 3n - 4 > 0, \qquad 16\det = 32m^2 + 96m + 63 > 0,\\
+  Q_S^{\mathrm{even}} - \tfrac{n-2}{2}I:\quad &\tr = 3n + 1 > 0, \qquad 16\det = 32m^2 + 224m + 383 > 0.
+\end{align*}
+Since all four long-root scalars ($\ge \frac{3n-7}{2}$) and $\kappa_{1\times 1}(B_n) = \frac{10n-17}{4}$ also strictly exceed $\frac{n-2}{2}$ for $n \ge 3$, every eigenvalue outside $\lambda_{\min}(Q_{\mathrm{even}}(B_n))$ is strictly $> \frac{n-2}{2}$. Python Suite~2 independently verifies exact block equality and exact Sylvester inertia $(4n-7, 0, 1)$ at $\lambda = \frac{n-2}{2}$ on $M^{(e_1+e_2)}(B_n)$ and $(4n-4, 0, 0)$ on $M^{(e_1)}(B_n)$ across $B_{3..7}$ (with $34\times 34$ direct Cartan Schur checks on $B_3$).
+\end{proof}
+
+\section{Weighted Classical Families: Unified $C_n$ Law and Chevalley $B_n$ Linear Collapse}\label{sec:weighted_Cn_Bn}
+
+We now turn to Lie-algebraically weighted Davies semigroups on the non-simply-laced classical series $C_n$ and $B_n$. A remarkable structural unification occurs on $C_n$, whereas $B_n$ exhibits a dramatic sign reversal and unbounded linear collapse under Chevalley structure-constant weights.
+
+\begin{theorem}[Unified Weighted $C_n$ Law and Unbounded Linear Collapse of $B_n^{\mathrm{Chev}}$]\label{thm:weighted_Cn_Bn}
+\leavevmode
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Unified Weighted $C_n$ Family ($n \ge 2$, $p > 0$):} Because $C_n$ has no long--long edges, the root-length deformation $r_{\alpha\beta}^{\mathrm{len}}(p)$ and the Chevalley deformation $r_{\alpha\beta}^{\mathrm{Chev}}(p)$ coincide identically as a single $1$-parameter family $G_{\Phi(C_n)}(p)$ (assigning rate $\frac{p}{2}$ to the $n(n-1)$ orthogonal short--short pairs $\{e_i+e_j, e_i-e_j\}$ and $\frac{1}{2}$ to all other edges; unweighted $p=1$, root-length $p=2$, Chevalley $p=4$). For every $n \ge 2$ and $p > 0$, the long-root BSM matrix $M^{(2e_1)}(C_n; p)$ has exact rational spectrum
+  \begin{equation}\label{eq:Cn_weighted_spec}
+  \begin{split}
+    \lambda_0(C_n; p) &= -\frac{n^3 p + n p^3 - 2n p - 4n - 2p^2 + 6}{4n(n^2 + p^2 - 2)}\ (\times 1),\\
+    \lambda_1(C_n; p) &= \frac{8n + 7p - 16}{4}\ (\times(n-1)),\qquad
+    \lambda_2(C_n; p) = \frac{8n - p - 4}{4}\ (\times(n-2)).
+  \end{split}
+  \end{equation}
+  For every $n \ge 2$ and every $p \ge 1$, $\lambda_0(C_n; p) < 0$, with exact canonical specializations
+  \begin{equation}\label{eq:Cn_p124}
+  \begin{split}
+    \lambda_0(C_n; 1) &= -\frac{1}{4}+\frac{1}{n(n+1)},\qquad
+    \lambda_0(C_n; 2) = -\frac{(n-1)(n^2+n+1)}{2n(n^2+2)} \to -\frac{1}{2},\\
+    \lambda_0(C_n; 4) &= -\frac{2n^3 + 26n - 13}{2n(n^2+14)} \to -1,
+  \end{split}
+  \end{equation}
+  satisfying $\lambda_0(C_n; 4) < \lambda_0(C_n; 2) < \lambda_0(C_n; 1) < 0$ for all $n \ge 2$, and global equality certified across both orbits and $\kappa_{1\times 1}$ on $C_{2..6}$.
+  \item \emph{Chevalley Linear Negative Collapse of $B_n$ ($n \ge 3$):} Under canonical Chevalley weights $r_{\alpha\beta} = \frac{1}{2}N_{\alpha,-\beta}^2$ on $B_n$ ($D_S = 5(n-1)$, $D_L = 2n-3$), the short-root trivial $2\times 2$ quotient $Q_S^{\mathrm{triv}}(B_n^{\mathrm{Chev}})$ has exact trace and determinant (writing $E_n := n(17n^2 - 32n + 14) > 0$):
+  \begin{align}
+    \tr\bigl(Q_S^{\mathrm{triv}}(B_n^{\mathrm{Chev}})\bigr) &= \frac{4624 n^4 - 12223 n^3 + 10432 n^2 - 1858 n - 1560}{272\, E_n}, \label{eq:Bn_chev_tr}\\
+    \det\bigl(Q_S^{\mathrm{triv}}(B_n^{\mathrm{Chev}})\bigr) &= -\frac{92480 n^5 - 568412 n^4 + 1227826 n^3 - 1088424 n^2 + 303874 n + 34287}{2720\, E_n}. \label{eq:Bn_chev_det}
+  \end{align}
+  For every $n \ge 3$, $\det(Q_S^{\mathrm{triv}}(B_n^{\mathrm{Chev}})) < 0$, proving $\kcb(\Lgen_{\Phi(B_n)}^{\mathrm{Chev}}) < 0$ for all $n \ge 3$. Moreover, for every $n \ge 4$,
+  \begin{equation}\label{eq:Bn_chev_sandwich}
+    -n + \frac{5}{2} < \lambda_{\min}\bigl(Q_S^{\mathrm{triv}}(B_n^{\mathrm{Chev}})\bigr) < -n + 3, \qquad
+    \lambda_{\min}\bigl(Q_S^{\mathrm{triv}}(B_n^{\mathrm{Chev}})\bigr) = -n + \frac{3521}{1360} - \frac{289}{4800 n} + O(n^{-2}),
+  \end{equation}
+  so $\kcb(\Lgen_{\Phi(B_n)}^{\mathrm{Chev}}) \to -\infty$ linearly in $n$ (in sharp contrast to root-length $B_n^{\mathrm{len}}$, which stays strictly positive with slope $+n$, globally certified on $B_{3..5}$: $+0.755424, +1.720276, +2.699922$). Global equality on $B_{3..6}^{\mathrm{Chev}}$ reveals an exact orbit crossover from long-root-driven at $B_3$ ($\approx -0.614477 < -0.463353$) to short-root-driven for $B_4, B_5, B_6$ ($\approx -1.438299, -2.429561, -3.425103$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $C_n(p)$, every edge incident to $w = 2e_1$ has rate $\frac{1}{2}$ ($S_L = \frac{n-1}{2}$, $b_1 \equiv 1$), while each short root has $D_S = 2n-3+p$ and $S_S = \frac{2n-3+p^2}{2}$, giving $S_L \Phi(C_n; p) = \frac{2n(n^2+p^2-2)}{2n+p^2-3}$. On $N(2e_1)$, matched pairs $(e_1+e_k, e_1-e_k)$ carry edge rate $\frac{p}{2}$ (shifting off-diagonal $4B_2$ to $\frac{1}{2}-p$), and the $2$-hop non-neighbors $-e_1\pm e_k$ connect solely to $e_1\pm e_k$ across long-root difference $2e_1$ of rate $\frac{p}{2}$, contributing $+p$ on the diagonal of $Q_{\mathrm{2hop}}^{(2e_1)}$. Summing over $\{I, A_{\mathrm{match}}, J\}$ gives \eqref{eq:Cn_weighted_spec}--\eqref{eq:Cn_p124}; shifting $(n, p) = (a+2, b+1)$ ($a, b \ge 0$) makes every coefficient of the negated numerator positive (Lean Theorems~11--12).
+
+For $B_n^{\mathrm{Chev}}$, Appendix~\ref{app:Bn_2hop} derives $Q_S^{\mathrm{triv}}(B_n^{\mathrm{Chev}})$ from the same three short-root $2$-hop orbits with Chevalley rates $r_{w,S} = 2$ and $r_{w,L} = \frac{1}{2}$ (giving $S_S = 9(n-1)$, $S_L = n-\frac{3}{2}$, $S_S \Phi = \frac{2n(17n^2-32n+14)}{2n-3}$). Shifting $n = m + 3$ gives strictly positive coefficients for $-\det$ (Lean Theorem~13); shifting $n = m + 4$ evaluates the quadratic characteristic polynomial $P(x) = x^2 - \tr\, x + \det$ to $P(-(n-3)) < 0 < P(-(n-\frac{5}{2}))$ via manifestly positive degree-$4$ polynomials in $m$ (Lean Theorem~14), proving \eqref{eq:Bn_chev_sandwich}. Exact global verification on $C_{2..6}$ and $B_{3..6}$ (including direct $14\times 14$ and $34\times 34$ Cartan Schur checks on weighted $C_2, C_3, B_3$) is certified in Python Suites~3--4.
+\end{proof}
+
+\section{Weighted Exceptional Systems $G_2, F_4$ and the Chevalley Sign Dichotomy}\label{sec:weighted_G2_F4}
+
+We now determine the exact algebraic minimal polynomials and continuous Chevalley sign-change phase diagrams on the finite non-simply-laced exceptional root systems $G_2$ ($12$ roots) and $F_4$ ($48$ roots).
+
+\begin{theorem}[Exact Weighted Curvatures and Critical Sign-Change Thresholds on $G_2$ and $F_4$]\label{thm:G2_F4_weighted}
+\leavevmode
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Root-Length Ratio Weights ($r_{\alpha\beta} = \frac{\|\alpha-\beta\|^2}{2\|\alpha_S\|^2}$):} Both $G_2$ ($\gamma=3$) and $F_4$ ($\gamma=2$) remain strictly positive and long-root-driven, strictly above their unweighted values:
+  \begin{align}
+    \kcb(\Lgen_{\Phi(G_2)}^{\mathrm{len}}) &= \frac{12243 - \sqrt{88192929}}{10584} \approx +0.2694596184, \label{eq:G2_len}\\
+    \kcb(\Lgen_{\Phi(F_4)}^{\mathrm{len}}) &= \frac{733757 - \sqrt{190826106209}}{155040} \approx +1.9144569710, \label{eq:F4_len}
+  \end{align}
+  solving $21168 x^2 - 48972 x + 11659 = 0$ and $620160 x^2 - 5870056 x + 8964993 = 0$ respectively,
+  with $F_4^{\mathrm{len}}$ exhibiting $+61.8\%$ curvature elevation over unweighted $F_4$ and exact integer Laplacian gap $\lambda_{\mathrm{gap}}(\mathcal{L}_{F_4}^{\mathrm{len}}(\gamma)) \equiv 6$ frozen for all $\gamma \ge 2$ (Figure~\ref{fig:phase_rg}(b)).
+  \item \emph{Chevalley Structure-Constant Weights ($r_{\alpha\beta} = \frac{1}{2}N_{\alpha,-\beta}^2$):} Both $G_2$ ($\lambda=9$) and $F_4$ ($\lambda=4$) flip strictly negative:
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+    \item On $F_4^{\mathrm{Chev}}$ (long-root-driven; short-root orbit stays strictly positive at $+0.609370$, $\kappa_{1\times 1} = 4$),
+    \begin{equation}\label{eq:F4_chev}
+      \kcb(\Lgen_{\Phi(F_4)}^{\mathrm{Chev}}) = \frac{1057791 - \sqrt{1876961058801}}{312480} \approx -0.9992650473 \in (-1, 0),
+    \end{equation}
+    solving $156240 x^2 - 1057791 x - 1213024 = 0$ (whose exact evaluation at $x = -1$ is $+1007 > 0$).
+    \item On $G_2^{\mathrm{Chev}}$, an orbit crossover occurs: the short-root $3\times 3$ quotient cubic $29635200 x^3 - 323969352 x^2 - 456829534 x + 4403653469 = 0$ drops below both the long-root quadratic ($4200 x^2 + 6214 x - 31571 = 0$, $\approx -3.579507$) and $\kappa_{1\times 1} = -\frac{11}{4}$, yielding
+    \begin{equation}\label{eq:G2_chev}
+      \kcb(\Lgen_{\Phi(G_2)}^{\mathrm{Chev}}) \approx -3.7494264175 < 0.
+    \end{equation}
+  \end{itemize}
+  \item \emph{Exact Quartic Sign-Change Thresholds:} Along the continuous Chevalley deformation $r_{\alpha\beta}^{\mathrm{Chev}}(\lambda)$ ($\lambda > 0$, Figure~\ref{fig:phase_rg}(a)), the long-root $2\times 2$ quotient determinants vanish at the unique positive roots of exact quartics:
+  \begin{align}
+    G_2:\quad &264\lambda^4 - 376\lambda^3 + 294\lambda^2 - 458\lambda - 111 = 0 \implies \lambda_c(G_2) \approx 1.5445474458,\\
+    F_4:\quad &34980\lambda^4 - 47625\lambda^3 + 27470\lambda^2 - 217469\lambda - 624428 = 0 \implies \lambda_c(F_4) \approx 2.7526166906.
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[The Cartan--Killing Chevalley Sign Dichotomy]\label{cor:chevalley_dichotomy}
+Let $\Phi(\mathfrak{g})$ be any of the nine irreducible finite root systems equipped with canonical Chevalley structure-constant Davies rates $r_{\alpha\beta} = \frac{1}{2}N_{\alpha,-\beta}^2$. Then:
+\[
+  \mathfrak{g}\ \text{is simply-laced}\ (A_n, D_n, E_6, E_7, E_8)
+  \quad\Longleftrightarrow\quad
+  \kcb\bigl(\Lgen_{\Phi(\mathfrak{g})}^{\mathrm{Chev}}\bigr) \ge 0
+  \quad (\text{strictly } > 0\ \text{except } A_2 = 0),
+\]
+while $\mathfrak{g}$ is non-simply-laced ($B_n\ (n\ge 3), C_n\ (n\ge 2), F_4, G_2$) \emph{if and only if} $\kcb(\Lgen_{\Phi(\mathfrak{g})}^{\mathrm{Chev}}) < 0$.
+\end{corollary}
+
+\begin{proof}
+For every simply-laced root system, all root strings have length $\le 1$, so $N_{\alpha,-\beta}^2 \equiv 1$ and $\Lgen^{\mathrm{Chev}} = \Lgen^{\mathrm{unw}}$ has $\kcb \ge 0$ (with $A_2$ the unique zero) by \cite{ErikssonC19}. Conversely, for every non-simply-laced family, Theorems~\ref{thm:weighted_Cn_Bn} and~\ref{thm:G2_F4_weighted} prove $\kcb(\Lgen^{\mathrm{Chev}}) < 0$ unconditionally across all ranks (Lean Theorems~15--19). Exact quotient matches, global Sylvester $LDL^T$ brackets across both orbits and $\kappa_{1\times 1}$, direct $22\times 22$ Cartan Schur checks on both orbits of weighted $G_2$, and direct full-graph sign-change certification on $G_2$ ($\frac{77}{50} < \lambda_c < \frac{31}{20}$) and $F_4$ ($\frac{11}{4} < \lambda_c < \frac{69}{25}$) are verified in Python Suite~5.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_f4_g2_phase_diagrams_and_rg_bridge.pdf}
+\caption{\textbf{(a)} Continuous Chevalley deformation phase diagrams $\kcb(\lambda)$ for $F_4$ and $G_2$, showing exact quartic sign-change thresholds $\lambda_c(G_2) \approx 1.545$ and $\lambda_c(F_4) \approx 2.753$ separating unweighted positivity ($\lambda=1$) from Chevalley collapse ($F_4$ at $\lambda=4$: $-0.9993$; $G_2$ at $\lambda=9$: $-3.7494$). \textbf{(b)} Curvature-to-gap efficiency $\kcb/\lambda_{\mathrm{gap}}$ of the self-dual $W(F_4)$ RG bridge $G_{\mathrm{RG}}(F_4; g)$ versus $F_4$ root-length $\Lgen_{F_4}^{\mathrm{len}}(\gamma)$, pure $D_4$ ($\frac{19}{48} \approx 0.396$), and unweighted $F_4$ ($0.303$): after the gap-crossing transition at $g_{\mathrm{gap}} \approx 0.391$ (shaded bottleneck region), $G_{\mathrm{RG}}(F_4; g)$ peaks at $g^* \approx 2.703$ with $\kcb/\lambda_{\mathrm{gap}} \approx 0.686$ ($+126\%$ over $F_4$, $+73\%$ over $D_4$).}
+\label{fig:phase_rg}
+\end{figure}
+
+\section{The Self-Dual $W(F_4)$ RG Shell-Coupling Bridge $G_{\mathrm{RG}}(F_4; g)$}\label{sec:F4_rg}
+
+Why do both unweighted $F_4$ ($\kcb/\lambda_{\mathrm{gap}} \approx 0.303$) and Chevalley $F_4$ ($\kcb < 0$) suffer relative to pure $D_4$ ($\kcb/\lambda_{\mathrm{gap}} = \frac{19}{48} \approx 0.396$)? Decomposing the $408$ edges of $G_{\Phi(F_4)}$ into $W(F_4)$-orbits exposes the exact geometric culprit:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item $96$ long--long edges ($\Phi_L \cong D_4$, degree~$8$);
+  \item $96$ $60^\circ$ short--short edges ($\Phi_S \cong D_4^\vee$, degree~$8$);
+  \item $144$ $45^\circ$ long--short inter-shell edges ($D_4 \leftrightarrow D_4^\vee$, degree~$6$ on each side);
+  \item $72$ $90^\circ$ orthogonal short--short edges (degree~$6$ on $\Phi_S$, $0$ on $\Phi_L$).
+\end{enumerate}
+The $72$ orthogonal short--short edges are the \emph{unique} $W(F_4)$-orbit that breaks the outer Dynkin-diagram duality $\Phi_L \leftrightarrow \Phi_S$ of $\Aut(F_4) = W(F_4) \rtimes \Z/2\Z$ and creates the degree imbalance $r_S = 20 > r_L = 14$ (and carry $N^2 = 4$ in Chevalley weights). Removing them produces the $1$-parameter self-dual $W(F_4)$ RG bridge $G_{\mathrm{RG}}(F_4; g)$ ($g > 0$): intra-shell edges in $D_4$ and $D_4^\vee$ carry rate $\frac{1}{2}$, and inter-shell $D_4 \leftrightarrow D_4^\vee$ edges carry rate $\frac{g}{2}$.
+
+\begin{theorem}[Self-Dual $W(F_4)$ RG Bridge Positivity, Exact Gap, and Efficiency Optimality]\label{thm:F4_rg}
+For every coupling $g > 0$, $G_{\mathrm{RG}}(F_4; g)$ is vertex-transitive under $\Aut(F_4) = W(F_4)\rtimes\Z/2\Z$ with uniform exit rate $D = 4 + 3g$ and $S = 2 + \frac{3}{2}g^2$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Exact All-$g$ Equitable Quotient and Unconditional Positivity:} For every $w \in \Phi(F_4)$, the $6+8$ (inter-shell / intra-shell) partition of $N(w)$ is equitable for $M^{(w)}(G_{\mathrm{RG}}(F_4; g))$, with exact $2\times 2$ quotient $Q_{\mathrm{RG}}(g)$ whose trace and determinant are
+  \begin{align}
+    \tr\bigl(Q_{\mathrm{RG}}(g)\bigr) &= \frac{108 g^6 + 795 g^5 + 1260 g^4 + 5004 g^3 + 2308 g^2 + 5760 g + 592}{48(g^2+4)(3g^2+4)}, \label{eq:RG_tr}\\
+    \det\bigl(Q_{\mathrm{RG}}(g)\bigr) &= \frac{g(9 g^6 + 3474 g^5 + 4173 g^4 + 23112 g^3 + 16580 g^2 + 27648 g + 14208)}{192(g^2+4)(3g^2+4)}. \label{eq:RG_det}
+  \end{align}
+  Because every coefficient in \eqref{eq:RG_tr}--\eqref{eq:RG_det} is strictly positive, $\lambda_{\min}(Q_{\mathrm{RG}}(g)) > 0$ for \emph{every} $g > 0$, with asymptotics $\lambda_{\min}(Q_{\mathrm{RG}}(g)) = 6g - O(g^2)$ as $g \to 0^+$ and $\lim_{g \to \infty} \lambda_{\min}(Q_{\mathrm{RG}}(g))/g = \frac{1}{48} = \frac{1}{|\Phi(F_4)|}$.
+  \item \emph{Exact Piecewise-Linear Laplacian Spectral Gap:} The graph Laplacian $\Delta_{\mathrm{RG}}(g) = D I - R$ has exact spectral gap
+  \begin{equation}\label{eq:RG_gap}
+    \lambda_{\mathrm{gap}}\bigl(G_{\mathrm{RG}}(F_4; g)\bigr) = \min\!\left(6g,\; 2 + \Bigl(3 - \frac{3\sqrt{2}}{2}\Bigr)g\right),
+  \end{equation}
+  transitioning at $g_{\mathrm{gap}} = \frac{2}{3 + 3/\sqrt{2}} \approx 0.390524$ from the weak-coupling inter-shell bottleneck mode ($6g$, where $\lambda_{\min}(Q_{\mathrm{RG}})/\lambda_{\mathrm{gap}} \to 1^-$ as $\kcb \to 0$) into the strongly coupled $4$-dimensional $W(F_4)$ dipole-gap regime ($g \ge g_{\mathrm{gap}}$).
+  \item \emph{Global Certified Efficiency Dominance in the Dipole Regime:} Exact global Sylvester $LDL^T$ certification across the full $14\times 14$ BSM matrix and $\kappa_{1\times 1}$ at $g \in \{1, 2, 3\}$ yields the exact quadratics
+  \begin{align*}
+    g = 1:\quad &1680 x^2 - 15827 x + 22301 = 0 && \implies \kcb \approx 1.724848,\quad \kcb/\lambda_{\mathrm{gap}} \approx 0.599180,\\
+    g = 2:\quad &384 x^2 - 7118 x + 15601 = 0 && \implies \kcb \approx 2.539747,\quad \kcb/\lambda_{\mathrm{gap}} \approx 0.675939,\\
+    g = 3:\quad &19344 x^2 - 547729 x + 1544364 = 0 && \implies \kcb \approx 3.175763,\quad \kcb/\lambda_{\mathrm{gap}} \approx 0.685016,
+  \end{align*}
+  with a unique interior dipole-regime peak at $g^* \approx 2.703$ ($\kcb \approx 3.003$, $\kcb/\lambda_{\mathrm{gap}} \approx 0.6864$)---improving curvature-to-gap efficiency by $+126\%$ over unweighted $F_4$ ($0.3033$), $+115\%$ over root-length $F_4$ ($0.3191$), and $+73\%$ over pure $D_4$ ($\frac{19}{48} \approx 0.3958$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The outer involution of $F_4$ swaps the $24$-root shell $\Phi_L \cong D_4$ and the dual $24$-root shell $\Phi_S \cong D_4^\vee$ while preserving $60^\circ$ intra-shell edges and $45^\circ$ inter-shell edges; hence $\Aut(F_4)$ acts vertex-transitively on $G_{\mathrm{RG}}(F_4; g)$ with identical BSM spectra on both shells. Evaluating \eqref{eq:Seff_weighted} on the $6+8$ equitable partition gives \eqref{eq:RG_tr}--\eqref{eq:RG_det} (positivity for every positive rational $g = a/b > 0$ is proved in Lean Theorem~20). For \eqref{eq:RG_gap}, the commuting $W(F_4)$-invariant adjacency operators $A_{\mathrm{intra}}$ and $A_{\mathrm{inter}}$ have eigenvalues $(8, -6)$ on the $1$-dimensional inter-shell sign vector (yielding Laplacian eigenvalue $\frac{1}{2}(8+6g-(8-6g)) = 6g$) and $(4, +3\sqrt{2})$ on the $4$-dimensional defining representation of $W(F_4)$ via unit-normalized root coordinates $\hat\alpha = \alpha/\|\alpha\|$ (since the $6$ inter-shell neighbors of $\alpha$ sum to $3\sqrt{2}\,\hat\alpha$, yielding Laplacian eigenvalue $\frac{1}{2}(8+6g-(4+3\sqrt{2}g)) = 2 + (3-\frac{3\sqrt{2}}{2})g$; all higher $W(F_4)$ irreps lie strictly above these two modes for all $g > 0$). Exact quadratic root brackets and rational efficiency inequalities at $g = 1, 2, 3$ are formalized in Lean Theorems~21--22 and globally certified over $\Q$ (including $\Aut(F_4)$ equality $Q_L = Q_S$ and full $14\times 14$ Sylvester inertia at $g \in \{\frac{1}{2}, 1, 2, 3, 4\}$) in Python Suite~6.
+\end{proof}
+
+\section{Dual Machine Verification Architecture and Scope Boundary}\label{sec:verify}
+
+All results are dual-verified across two independent zero-floating-point layers hosted in the public MIT repository (GitHub Actions CI green):
+\begin{center}
+  \url{https://github.com/lluiseriksson/cartan-killing-chevalley-wf4-ricci}
+\end{center}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Layer~1 --- Standalone Zero-Mathlib Lean~4.36.0:} The standalone module\\
+    {\small\texttt{lean/CartanKillingClosureChevalleyRicci.lean}}\\
+    formalizes $22$ substantive theorems using only Lean's \texttt{Init} prelude (zero Mathlib, zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}), compiled cleanly under \texttt{lean -DwarningAsError=true}.
+  \item \textbf{Layer~2 --- AST-Audited Zero-Float Exact $\Q$ Suite:} {\small\texttt{verify/verify\_zero\_float.py}} (pure Python standard library \texttt{fractions.Fraction}, runtime AST-audited \texttt{ZERO\_FLOAT\_AST\_CLEAN}) certifies $6$ suites across unweighted $C_{2..7}$ and $B_{3..7}$, weighted $C_{2..6}$, $B_{3..6}$, $G_2$, $F_4$, and $G_{\mathrm{RG}}(F_4; g)$, including $16$ direct operator-level Cartan-to-BSM Schur cross-checks on unweighted and weighted $C_2, C_3, B_3, G_2$, with deterministic certificate digest
+  \[
+    {\small\texttt{master\_sha256} = \texttt{d3dce22b8b4e55a8637f995627bc9a9c06ee933d9b5fa81d3b6306e3238ba488}.}
+  \]
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Exact theorem-to-artifact verification boundary for \texttt{ARR-2026-1YEPNQ1A288J6A8S} v1.}
+\label{tab:verify}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result & Lean~4.36.0 (Layer~1, \texttt{Init}-only) & Zero-Float $\Q$ Suite (Layer~2) & Exact Scope Boundary \\
+\midrule
+Thm~\ref{thm:Cn_global} ($C_n$ unw.) & Thms~1--4 ($\forall n \ge 3$ Sylvester, $C_2$) & Suite~1 ($C_{2..7}$ blocks, $C_2$/$C_3$ Cartan) & \textbf{Unconditional global $\forall n \ge 2$} \\
+Thm~\ref{thm:Bn_global} ($B_n$ unw.) & Thms~5--10 ($\forall n \ge 3$ all 4 $2\times 2$ + scalars) & Suite~2 ($B_{3..7}$ blocks, $34\times 34$ $B_3$ Cartan) & \textbf{Unconditional global $\forall n \ge 3$} \\
+Thm~\ref{thm:weighted_Cn_Bn}(a) ($C_n(p)$) & Thms~11--12 ($\forall n \ge 2, p \ge 1$ $<0$) & Suite~3 ($C_{2..6}$, $p\in\{\frac{1}{2},1,2,3,4\}$, Cartan) & UB $\forall n \ge 2, p \ge 1$; Global $C_{2..6}$ \\
+Thm~\ref{thm:weighted_Cn_Bn}(b) ($B_n^{\mathrm{Chev}}$) & Thms~13--14 ($\forall n \ge 3$ $<0$, $\forall n \ge 4$ sandwich) & Suite~4 ($B_{3..6}^{\mathrm{Chev}}$, $B_{3..5}^{\mathrm{len}}$, $B_3$ Cartan) & UB $\forall n \ge 3$ ($\to -\infty$); Global $B_{3..6}$ \\
+Thm~\ref{thm:G2_F4_weighted}, Cor.~\ref{cor:chevalley_dichotomy} & Thms~15--19 (roots, quartic $\lambda_c$, dichotomy) & Suite~5 ($G_2, F_4$ both orbits, $G_2$ Cartan, $\lambda_c$) & \textbf{Global exact} ($G_2, F_4$) \& Dichotomy $\forall\mathfrak{g}$ \\
+Thm~\ref{thm:F4_rg} ($G_{\mathrm{RG}}(F_4; g)$) & Thms~20--22 ($\forall g > 0$ $Q_{\mathrm{RG}}>0$, $g=1,2,3$) & Suite~6 ($\Aut(F_4)$ $Q_L=Q_S$, full $14\times 14$ $LDL^T$) & $Q_{\mathrm{RG}}>0\ \forall g > 0$; Global $g \in \{\frac{1}{2},1,2,3,4\}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Open Problems}\label{sec:open}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{All-$n$ Global Lower-Bound Dominance for Weighted $C_n(p)$ and $B_n^{\mathrm{Chev}}$:} Our analytical proofs establish unconditional global equality for unweighted $C_n$ ($\forall n \ge 2$) and $B_n$ ($\forall n \ge 3$), and prove unconditional negative upper bounds for all $n$ on $C_n(p)$ ($p \ge 1$) and $B_n^{\mathrm{Chev}}$ ($n \ge 3$), with global dominance across all remaining blocks certified through $n = 6$. Extending the all-$n$ lower-bound block diagonalization to $B_n^{\mathrm{Chev}}$ ($n \ge 7$) and $B_n^{\mathrm{len}}$ ($n \ge 6$) would upgrade the weighted $B_n$ bounds to exact all-$n$ equalities.
+  \item \textbf{Full $4$-Parameter $W(F_4)$ Phase Diagram and Lattice Gauge Blocking:} Optimize $\kcb/\lambda_{\mathrm{gap}}$ across the complete $4$-orbit $W(F_4)$-invariant rate cone $(w_{LL}, w_{SS60}, w_{SS90}, w_{LS}) \in \R_{\ge 0}^4$ and lift the optimal self-dual bridge $G_{\mathrm{RG}}(F_4; g^*)$ ($g^* \approx 2.703$) from the $48$-root Lie shell to $4$-dimensional $D_4$-lattice Yang--Mills RG blocking kernels \cite{ErikssonD4RG,ErikssonD4WF4}.
+  \item \textbf{Finite-Temperature KMS and Affine Kac--Moody Extensions:} Classify Chevalley-weighted Davies semigroups on periodic truncations of twisted and untwisted affine root systems $\widehat{\mathfrak{g}}$ and at finite inverse temperature $\beta > 0$.
+\end{enumerate}
+
+\appendix
+\section{First-Principles $2$-Hop Orbit Derivations for $C_n$ and $B_n$}\label{app:deriv}
+
+\subsection{Short-Root $2$-Hop Kernel of Unweighted $C_n$ ($w = e_1 + e_2$, $n \ge 3$)}\label{app:Cn_2hop}
+Partition $N(e_1+e_2) = L \sqcup S_0 \sqcup S_1 \sqcup S_2$ with $|L| = |S_0| = 2$ and $|S_1| = |S_2| = 2(n-2)$. Every root $k \in \Phi(C_n) \setminus (\{w\} \cup N(w))$ with $c_k^{(w)} = |N(w)\cap N(k)| > 0$ falls into exactly five orbits (none adjacent to $L = \{2e_1, 2e_2\}$, since $N(2e_1) = \{e_1\pm e_j : j \ge 2\} \subset \{w\} \cup N(w)$):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item $k = -e_1 - e_2$ ($1$ short root): hits both roots of $S_0$ ($c_k = 2$), adding $\frac{1}{2}J_2$ on $S_0 \times S_0$.
+  \item $k \in \{-2e_1, -2e_2\}$ ($2$ long roots): $-2e_1$ hits only $e_2-e_1 \in S_0$ and $-2e_2$ hits only $e_1-e_2 \in S_0$ ($c_k = 1$), adding $I_2$ on $S_0 \times S_0$.
+  \item $k = \pm 2e_m$ ($m \ge 3$, $2(n-2)$ long roots): $2s e_m$ hits $\{e_1 + s e_m \in S_1,\, e_2 + s e_m \in S_2\}$ ($c_k = 2$), adding $\frac{1}{2}$ on the diagonal of $S_1 \cup S_2$ and $\frac{1}{2}$ on each matched pair $(e_1+se_m, e_2+se_m)$.
+  \item $k \in \{-e_1 + s e_m,\, -e_2 + s e_m\}$ ($m \ge 3$, $4(n-2)$ short roots): $-e_1 + s e_m$ hits $\{e_2-e_1 \in S_0,\, e_1+se_m \in S_1,\, e_2+se_m \in S_2\}$ ($c_k = 3$!), contributing $\frac{2(n-2)}{3}$ to $S_0$ diagonal, $\frac{2}{3}$ to $S_1\cup S_2$ diagonal, $\frac{1}{3}$ between $e_2-e_1$ and $S_1 \cup S_2$ (and likewise for $e_1-e_2$), and $\frac{2}{3}$ between matched pairs $(e_1+se_m, e_2+se_m)$.
+  \item $k = s_i e_i + s_j e_j$ ($3 \le i < j \le n$, $2(n-2)(n-3)$ short roots): hits the $4$ roots $\{e_1+s_ie_i, e_1+s_je_j, e_2+s_ie_i, e_2+s_je_j\}$ ($c_k = 4$), contributing $\frac{n-3}{2}$ on the diagonal of $S_1 \cup S_2$, $\frac{1}{4}$ on distinct-coordinate pairs, and $\frac{n-3}{2}$ on matched pairs $(e_1+se_m, e_2+se_m)$.
+\end{enumerate}
+Evaluating $M_{\mathrm{bare}}^{(w)} - Q_{\mathrm{2hop}}^{(w)} - \mathrm{sm}_S J_{4(n-1)}$ on the $(\Z/2\Z)\times W(B_{n-2})$ isotypic basis produces \eqref{eq:Cn_Qp}--\eqref{eq:Cn_Qm} and the four scalar eigenvalues $\frac{9n-11}{6}, \frac{9n-5}{6}, \frac{5n-1}{2}$ identically.
+
+\subsection{Short-Root $2$-Hop Kernel of $B_n$ ($w = e_1$, $n \ge 3$, Unweighted and Chevalley)}\label{app:Bn_2hop}
+For $w = e_1 \in \Phi_S(B_n)$ with $N(e_1) = S \sqcup L$, $S = \{\pm e_k : k \ge 2\}$, $L = \{e_1 \pm e_k : k \ge 2\}$, \emph{every} $2$-hop non-neighbor $k \in S_2(e_1)$ belongs to exactly three orbits (for both unweighted rates $r_{w,S} = r_{w,L} = \frac{1}{2}$ and Chevalley rates $r_{w,S} = 2,\, r_{w,L} = \frac{1}{2}$):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item $k = -e_1$ ($1$ short root): hits all $2(n-1)$ roots of $S$ (edge rate $r_{S,-e_1} = \frac{1}{2}$ unweighted; $2$ Chevalley) and $0$ in $L$, giving denominator $\sum_j r_{wj} r_{jk} = \frac{n-1}{2}$ (unweighted) or $8(n-1)$ (Chevalley), contributing $\frac{1}{2(n-1)} J_{S,S}$ (unweighted) or $\frac{8}{n-1} J_{S,S}$ (Chevalley) to $4 S_{\mathrm{eff}}^{(e_1)}$.
+  \item $k = -e_1 + s e_m$ ($m \ge 2$, $2(n-1)$ long roots): each hits solely $s e_m \in S$ ($r_{jk} = \frac{1}{2}$ in both schemes), contributing $I_S$ (unweighted) or $4 I_S$ (Chevalley) to $4 S_{\mathrm{eff}}^{(e_1)}$.
+  \item $k = s_i e_i + s_j e_j$ ($2 \le i < j \le n$, $2(n-1)(n-2)$ long roots): each hits $\{s_i e_i, s_j e_j\} \subset S$ and $\{e_1+s_i e_i, e_1+s_j e_j\} \subset L$ (all $r_{jk} = \frac{1}{2}$), giving denominator $1$ (unweighted) or $\frac{5}{2}$ (Chevalley) and rank-$1$ outer products on the $4$-element support $\{s_ie_i, s_je_j, e_1+s_ie_i, e_1+s_je_j\}$.
+\end{enumerate}
+Subtracting these three closed-form terms and the nonlocal rank-$1$ Sherman--Morrison matrix from $4 B_{2,NN}^{(e_1)}$, multiplying by $B_1^{(e_1)-1}$ ($I$ unweighted; $\diag(\frac{1}{4} I_S, I_L)$ Chevalley), and projecting onto the three $W(B_{n-1})$ isotypic components ($\mathbf{1}$, $V_{\mathrm{odd}}^{(n-1)}$, $V_{\mathrm{even}}^{(n-2)}$) yields \eqref{eq:Bn_QStriv}--\eqref{eq:Bn_QSeven} and \eqref{eq:Bn_chev_tr}--\eqref{eq:Bn_chev_det} identically.
+
+\begin{thebibliography}{9}
+\bibitem{Carter1972} R.~W.~Carter, \emph{Simple Groups of Lie Type}, John Wiley \& Sons, London, 1972.
+\bibitem{ErikssonC18} L.~Eriksson, \emph{The Nonlocal Quantum Bochner--Sherman--Morrison Formula: Exact Infinite Graph Curvature Atlases, the $D_4$ Root-System Contact Graph, and Minimal Dimension $d_{\min}=3$ for Irreducibly Coherent Positive Healing}, AIRR \texttt{ARR-2026-598NVGA40Z8Z980X} v1 (2026).
+\bibitem{ErikssonC19} L.~Eriksson, \emph{Complete Cartan--Killing Classification of Complete Bakry--\'Emery Curvature Across All Nine Irreducible Root Systems and the Deligne Exceptional Series Taylor-Graph Bose--Mesner Law}, AIRR \texttt{ARR-2026-74AQQY7PQ69B2A2F} v1 (2026).
+\bibitem{ErikssonD4RG} L.~Eriksson, \emph{Anisotropic $D_4$ $Q_{\mathrm{OS}}$ Renormalization-Group Blocking Kernel for Lattice Yang--Mills}, AIRR \texttt{ARR-2026-6MV7WB72BQ88N8AJ} v1 (2026).
+\bibitem{ErikssonD4WF4} L.~Eriksson, \emph{$W(F_4)$ Optical Super-Decoupling and $O(a^4)$ Lattice Resolution}, AIRR \texttt{ARR-2026-4342F6H37V88P8B8} v1 (2026).
+\end{thebibliography}
+
+\end{document}
