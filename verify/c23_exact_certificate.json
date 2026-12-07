@@ -1,7 +1,8 @@
 {
   "ast_audit": "ZERO_FLOAT_AST_CLEAN",
-  "master_sha256": "d3dce22b8b4e55a8637f995627bc9a9c06ee933d9b5fa81d3b6306e3238ba488",
+  "master_sha256": "f5771e8e2e574b3aee83dfd6f00184b4a7c3ba92b770afe0383196a15cd785e3",
   "paper_id": "ARR-2026-1YEPNQ1A288J6A8S",
+  "revision": "v1.0.1",
   "suite1_Cn_unweighted_closure": {
     "C2": {
       "cartan_L": {
@@ -228,7 +229,10 @@
       "params": {
         "1": {
           "exact_kappa": "-1/12",
+          "full_long_spectrum_verified": true,
           "k1x1": "3/4",
+          "lambda_1": "7/4",
+          "lambda_2": "11/4",
           "long_inertia": [
             1,
             1,
@@ -242,7 +246,10 @@
         },
         "1/2": {
           "exact_kappa": "1/72",
+          "full_long_spectrum_verified": true,
           "k1x1": "7/8",
+          "lambda_1": "7/8",
+          "lambda_2": "23/8",
           "long_inertia": [
             1,
             1,
@@ -261,7 +268,10 @@
             "exact_match": true
           },
           "exact_kappa": "-7/24",
+          "full_long_spectrum_verified": true,
           "k1x1": "1/2",
+          "lambda_1": "7/2",
+          "lambda_2": "5/2",
           "long_inertia": [
             1,
             1,
@@ -275,7 +285,10 @@
         },
         "3": {
           "exact_kappa": "-23/44",
+          "full_long_spectrum_verified": true,
           "k1x1": "1/4",
+          "lambda_1": "21/4",
+          "lambda_2": "9/4",
           "long_inertia": [
             1,
             1,
@@ -299,7 +312,10 @@
             "exact_match": true
           },
           "exact_kappa": "-55/72",
+          "full_long_spectrum_verified": true,
           "k1x1": "0",
+          "lambda_1": "7",
+          "lambda_2": "2",
           "long_inertia": [
             1,
             1,
@@ -318,7 +334,10 @@
       "params": {
         "1": {
           "exact_kappa": "-1/6",
+          "full_long_spectrum_verified": true,
           "k1x1": "7/4",
+          "lambda_1": "15/4",
+          "lambda_2": "19/4",
           "long_inertia": [
             3,
             1,
@@ -332,7 +351,10 @@
         },
         "1/2": {
           "exact_kappa": "-35/696",
+          "full_long_spectrum_verified": true,
           "k1x1": "15/8",
+          "lambda_1": "23/8",
+          "lambda_2": "39/8",
           "long_inertia": [
             3,
             1,
@@ -351,7 +373,10 @@
             "exact_match": true
           },
           "exact_kappa": "-13/33",
+          "full_long_spectrum_verified": true,
           "k1x1": "3/2",
+          "lambda_1": "11/2",
+          "lambda_2": "9/2",
           "long_inertia": [
             3,
             1,
@@ -365,7 +390,10 @@
         },
         "3": {
           "exact_kappa": "-5/8",
+          "full_long_spectrum_verified": true,
           "k1x1": "5/4",
+          "lambda_1": "29/4",
+          "lambda_2": "17/4",
           "long_inertia": [
             3,
             1,
@@ -389,7 +417,10 @@
             "exact_match": true
           },
           "exact_kappa": "-119/138",
+          "full_long_spectrum_verified": true,
           "k1x1": "1",
+          "lambda_1": "9",
+          "lambda_2": "4",
           "long_inertia": [
             3,
             1,
@@ -408,7 +439,10 @@
       "params": {
         "1": {
           "exact_kappa": "-1/5",
+          "full_long_spectrum_verified": true,
           "k1x1": "11/4",
+          "lambda_1": "23/4",
+          "lambda_2": "27/4",
           "long_inertia": [
             5,
             1,
@@ -422,7 +456,10 @@
         },
         "1/2": {
           "exact_kappa": "-3/38",
+          "full_long_spectrum_verified": true,
           "k1x1": "23/8",
+          "lambda_1": "39/8",
+          "lambda_2": "55/8",
           "long_inertia": [
             5,
             1,
@@ -431,7 +468,10 @@
         },
         "2": {
           "exact_kappa": "-7/16",
+          "full_long_spectrum_verified": true,
           "k1x1": "5/2",
+          "lambda_1": "15/2",
+          "lambda_2": "13/2",
           "long_inertia": [
             5,
             1,
@@ -445,7 +485,10 @@
         },
         "3": {
           "exact_kappa": "-31/46",
+          "full_long_spectrum_verified": true,
           "k1x1": "9/4",
+          "lambda_1": "37/4",
+          "lambda_2": "25/4",
           "long_inertia": [
             5,
             1,
@@ -459,7 +502,10 @@
         },
         "4": {
           "exact_kappa": "-73/80",
+          "full_long_spectrum_verified": true,
           "k1x1": "2",
+          "lambda_1": "11",
+          "lambda_2": "6",
           "long_inertia": [
             5,
             1,
@@ -478,7 +524,10 @@
       "params": {
         "1": {
           "exact_kappa": "-13/60",
+          "full_long_spectrum_verified": true,
           "k1x1": "15/4",
+          "lambda_1": "31/4",
+          "lambda_2": "35/4",
           "long_inertia": [
             7,
             1,
@@ -492,7 +541,10 @@
         },
         "1/2": {
           "exact_kappa": "-349/3720",
+          "full_long_spectrum_verified": true,
           "k1x1": "31/8",
+          "lambda_1": "55/8",
+          "lambda_2": "71/8",
           "long_inertia": [
             7,
             1,
@@ -501,7 +553,10 @@
         },
         "2": {
           "exact_kappa": "-62/135",
+          "full_long_spectrum_verified": true,
           "k1x1": "7/2",
+          "lambda_1": "19/2",
+          "lambda_2": "17/2",
           "long_inertia": [
             7,
             1,
@@ -515,7 +570,10 @@
         },
         "3": {
           "exact_kappa": "-7/10",
+          "full_long_spectrum_verified": true,
           "k1x1": "13/4",
+          "lambda_1": "45/4",
+          "lambda_2": "33/4",
           "long_inertia": [
             7,
             1,
@@ -529,7 +587,10 @@
         },
         "4": {
           "exact_kappa": "-367/390",
+          "full_long_spectrum_verified": true,
           "k1x1": "3",
+          "lambda_1": "13",
+          "lambda_2": "8",
           "long_inertia": [
             7,
             1,
@@ -548,7 +609,10 @@
       "params": {
         "1": {
           "exact_kappa": "-19/84",
+          "full_long_spectrum_verified": true,
           "k1x1": "19/4",
+          "lambda_1": "39/4",
+          "lambda_2": "43/4",
           "long_inertia": [
             9,
             1,
@@ -562,7 +626,10 @@
         },
         "1/2": {
           "exact_kappa": "-337/3288",
+          "full_long_spectrum_verified": true,
           "k1x1": "39/8",
+          "lambda_1": "71/8",
+          "lambda_2": "87/8",
           "long_inertia": [
             9,
             1,
@@ -571,7 +638,10 @@
         },
         "2": {
           "exact_kappa": "-215/456",
+          "full_long_spectrum_verified": true,
           "k1x1": "9/2",
+          "lambda_1": "23/2",
+          "lambda_2": "21/2",
           "long_inertia": [
             9,
             1,
@@ -585,7 +655,10 @@
         },
         "3": {
           "exact_kappa": "-123/172",
+          "full_long_spectrum_verified": true,
           "k1x1": "17/4",
+          "lambda_1": "53/4",
+          "lambda_2": "41/4",
           "long_inertia": [
             9,
             1,
@@ -599,7 +672,10 @@
         },
         "4": {
           "exact_kappa": "-23/24",
+          "full_long_spectrum_verified": true,
           "k1x1": "4",
+          "lambda_1": "15",
+          "lambda_2": "10",
           "long_inertia": [
             9,
             1,
@@ -668,6 +744,20 @@
         },
         "dominant_orbit": "S",
         "k1x1": "2",
+        "linear_sandwich": {
+          "hi": "-1",
+          "in_hi": [
+            11,
+            0,
+            1
+          ],
+          "in_lo": [
+            12,
+            0,
+            0
+          ],
+          "lo": "-3/2"
+        },
         "other_orbit_gt_hi": [
           10,
           0,
@@ -692,6 +782,20 @@
         },
         "dominant_orbit": "S",
         "k1x1": "3",
+        "linear_sandwich": {
+          "hi": "-2",
+          "in_hi": [
+            15,
+            0,
+            1
+          ],
+          "in_lo": [
+            16,
+            0,
+            0
+          ],
+          "lo": "-5/2"
+        },
         "other_orbit_gt_hi": [
           14,
           0,
@@ -716,11 +820,59 @@
         },
         "dominant_orbit": "S",
         "k1x1": "4",
+        "linear_sandwich": {
+          "hi": "-3",
+          "in_hi": [
+            19,
+            0,
+            1
+          ],
+          "in_lo": [
+            20,
+            0,
+            0
+          ],
+          "lo": "-7/2"
+        },
         "other_orbit_gt_hi": [
           18,
           0,
           0
         ]
+      },
+      "B7": {
+        "QS_triv_exact": true,
+        "linear_sandwich": {
+          "hi": "-4",
+          "in_hi": [
+            23,
+            0,
+            1
+          ],
+          "in_lo": [
+            24,
+            0,
+            0
+          ],
+          "lo": "-9/2"
+        }
+      },
+      "B8": {
+        "QS_triv_exact": true,
+        "linear_sandwich": {
+          "hi": "-5",
+          "in_hi": [
+            27,
+            0,
+            1
+          ],
+          "in_lo": [
+            28,
+            0,
+            0
+          ],
+          "lo": "-11/2"
+        }
       }
     },
     "length": {
@@ -805,6 +957,7 @@
   "suite5_G2_F4_weighted_and_thresholds": {
     "F4_chevalley": {
       "QL_exact": true,
+      "QL_ray_6pts_exact": true,
       "k1x1": "4",
       "long_bracket": {
         "hi": "-199853/200000",
@@ -826,27 +979,20 @@
         0
       ]
     },
-    "F4_lam_c_threshold": {
-      "hi": "69/25",
-      "in_hi_L": [
-        13,
-        0,
-        1
-      ],
-      "in_lo_L": [
-        14,
-        0,
-        0
-      ],
-      "in_lo_S": [
-        20,
-        0,
-        0
-      ],
-      "lo": "11/4"
-    },
     "F4_length": {
       "QL_exact": true,
+      "gap_freeze_weyl_proof": {
+        "Delta_L_inertia": [
+          44,
+          4,
+          0
+        ],
+        "Delta_gamma2_minus_6I_inertia": [
+          46,
+          1,
+          1
+        ]
+      },
       "k1x1": "103/8",
       "long_bracket": {
         "hi": "1914457/1000000",
@@ -868,8 +1014,38 @@
         0
       ]
     },
+    "F4_tc_ray_threshold": {
+      "hi": "59/100",
+      "in_hi_L": [
+        13,
+        0,
+        1
+      ],
+      "in_hi_S": [
+        20,
+        0,
+        0
+      ],
+      "in_lo_L": [
+        14,
+        0,
+        0
+      ],
+      "in_lo_S": [
+        20,
+        0,
+        0
+      ],
+      "lo": "29/50"
+    },
     "G2_chevalley": {
+      "N2_values": [
+        1,
+        4,
+        9
+      ],
       "QL_exact": true,
+      "QL_ray_6pts_exact": true,
       "cartan_L": {
         "active_dim": 4,
         "cartan_dim": 22,
@@ -901,25 +1077,6 @@
         ],
         "lo": "-3749427/1000000"
       }
-    },
-    "G2_lam_c_threshold": {
-      "hi": "31/20",
-      "in_hi_L": [
-        3,
-        0,
-        1
-      ],
-      "in_lo_L": [
-        4,
-        0,
-        0
-      ],
-      "in_lo_S": [
-        6,
-        0,
-        0
-      ],
-      "lo": "77/50"
     },
     "G2_length": {
       "QL_exact": true,
@@ -953,9 +1110,69 @@
         0,
         0
       ]
+    },
+    "G2_tc_ray_threshold": {
+      "hi": "43/500",
+      "in_hi_L": [
+        3,
+        0,
+        1
+      ],
+      "in_hi_S": [
+        6,
+        0,
+        0
+      ],
+      "in_lo_L": [
+        4,
+        0,
+        0
+      ],
+      "in_lo_S": [
+        6,
+        0,
+        0
+      ],
+      "lo": "17/200"
+    },
+    "exact_discriminants_verified": {
+      "F4_chev": 1877013278721,
+      "F4_len": 190916206369,
+      "G2_len": 88191621
     }
   },
   "suite6_F4_self_dual_RG_bridge": {
+    "exact_commuting_laplacian_spectrum": {
+      "commutes": true,
+      "eigenspaces": [
+        {
+          "A_inter_sq": 36,
+          "A_intra": 8,
+          "dim": 2
+        },
+        {
+          "A_inter_sq": 18,
+          "A_intra": 4,
+          "dim": 8
+        },
+        {
+          "A_inter_sq": 4,
+          "A_intra": 0,
+          "dim": 18
+        },
+        {
+          "A_inter_sq": 0,
+          "A_intra": -2,
+          "dim": 16
+        },
+        {
+          "A_inter_sq": 0,
+          "A_intra": -4,
+          "dim": 4
+        }
+      ],
+      "total_dim": 48
+    },
     "g=1": {
       "Q_RG_exact_match": true,
       "k1x1": "17/2",
@@ -1053,6 +1270,39 @@
           0
         ],
         "lo": "2539747/1000000"
+      }
+    },
+    "g=27/10": {
+      "Q_RG_exact_match": true,
+      "k1x1": "141/10",
+      "long_bracket": {
+        "hi": "60023/20000",
+        "in_hi": [
+          13,
+          0,
+          1
+        ],
+        "in_lo": [
+          14,
+          0,
+          0
+        ],
+        "lo": "3001149/1000000"
+      },
+      "self_dual_QL_eq_QS": true,
+      "short_bracket": {
+        "hi": "60023/20000",
+        "in_hi": [
+          13,
+          0,
+          1
+        ],
+        "in_lo": [
+          14,
+          0,
+          0
+        ],
+        "lo": "3001149/1000000"
       }
     },
     "g=3": {

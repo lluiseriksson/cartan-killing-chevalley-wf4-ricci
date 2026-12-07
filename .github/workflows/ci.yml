@@ -17,7 +17,7 @@ jobs:
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
-      - name: Layer 1 - Standalone Init-only Lean 4.36.0 (22 Theorems)
+      - name: Layer 1 - Standalone Matrix-Level Init-only Lean 4.36.0 (24 Theorems)
         run: |
           lean --version
           lean -DwarningAsError=true lean/CartanKillingClosureChevalleyRicci.lean
